@@ -1,0 +1,2408 @@
+<!DOCTYPE html>
+<html lang="th" class="antialiased">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0D9488" />
+  <title>XO CENTRAL ADMIN • ศูนย์ควบคุมระบบเกม XO CONNECT</title>
+
+  <!-- Google Fonts: Inter, Noto Sans Thai, Noto Sans Lao & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Lao:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans Thai"', '"Noto Sans Lao"', 'sans-serif'],
+            brand: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#F0FDFA',
+              100: '#CCFBF1',
+              400: '#2DD4BF',
+              500: '#14B8A6',
+              600: '#0D9488',
+              700: '#0F766E',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       LIQUID GLASS & MODERN MINIMALIST DESIGN SYSTEM
+       ========================================================================== */
+    :root {
+      --bg-app: #F1F5F9;
+      --bg-card: rgba(255, 255, 255, 0.78);
+      --bg-elevated: rgba(241, 245, 249, 0.82);
+      --glass-chrome: rgba(255, 255, 255, 0.82);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --glass-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08), 0 2px 8px -2px rgba(15, 23, 42, 0.04);
+      --glass-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.92);
+    }
+
+    html.dark {
+      --bg-app: #070B14;
+      --bg-card: rgba(17, 24, 39, 0.74);
+      --bg-elevated: rgba(28, 37, 56, 0.72);
+      --glass-chrome: rgba(15, 23, 42, 0.80);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --glass-shadow: 0 18px 42px -10px rgba(0, 0, 0, 0.55), 0 2px 10px -2px rgba(0, 0, 0, 0.35);
+      --glass-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Thai', 'Noto Sans Lao', sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      background-image:
+        radial-gradient(at 10% 5%, rgba(13, 148, 136, 0.11) 0px, transparent 48%),
+        radial-gradient(at 90% 92%, rgba(2, 132, 199, 0.09) 0px, transparent 48%);
+      background-attachment: fixed;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .liquid-glass {
+      background-color: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-specular), var(--glass-shadow);
+      backdrop-filter: blur(16px) saturate(1.22);
+      -webkit-backdrop-filter: blur(16px) saturate(1.22);
+    }
+
+    .liquid-chrome {
+      background-color: var(--glass-chrome);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-specular), var(--glass-shadow);
+      backdrop-filter: blur(20px) saturate(1.28);
+      -webkit-backdrop-filter: blur(20px) saturate(1.28);
+    }
+
+    .surface-elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Tactile Toggle Switch */
+    .toggle-switch {
+      width: 48px;
+      height: 26px;
+      border-radius: 9999px;
+      padding: 3px;
+      transition: background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .toggle-switch-knob {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.25);
+      transition: transform 0.24s cubic-bezier(0.28, 1.48, 0.56, 1);
+    }
+    .toggle-switch[aria-checked="true"] .toggle-switch-knob {
+      transform: translateX(22px);
+    }
+    .toggle-switch[aria-checked="false"] .toggle-switch-knob {
+      transform: translateX(0px);
+    }
+
+    /* Smooth Tab Entrance */
+    .tab-panel {
+      animation: panelFadeIn 0.26s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+    }
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hide Scrollbar for Mobile Tab Strip */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 w-full max-w-md px-4 pointer-events-none"></div>
+
+  <!-- ==================== SCREEN 1: OPEN GOOGLE LOGIN GATE ==================== -->
+  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="liquid-glass w-full max-w-md rounded-[2.25rem] p-7 sm:p-9 space-y-6 text-center">
+      <!-- Brand Emblem -->
+      <div class="mx-auto w-16 h-16 rounded-3xl bg-gradient-to-br from-brand-500 to-teal-700 flex items-center justify-center shadow-lg shadow-brand-600/25">
+        <svg class="w-9 h-9 text-white" viewBox="0 0 28 28" fill="none">
+          <path d="M5 5L12 12M12 5L5 12" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="20" cy="19.5" r="4.2" stroke="currentColor" stroke-width="2.8"/>
+          <path d="M16 7.5H23M7.5 16V23" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+        </svg>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-500/15 text-brand-600 dark:text-brand-400 text-xs font-bold">
+          <span>REAL-TIME CENTRAL BACKEND</span>
+        </div>
+        <h1 class="font-brand font-extrabold text-2xl sm:text-3xl tracking-tight">XO CENTRAL ADMIN</h1>
+        <p class="text-xs sm:text-sm opacity-75 leading-relaxed">
+          ระบบควบคุมส่วนกลางสำหรับเกม <strong>XO CONNECT</strong><br />
+          เชื่อมต่อฐานข้อมูล <span class="font-brand font-semibold">game-xo-laos</span> แบบ Real-time 100%
+        </p>
+      </div>
+
+      <!-- Connection Readiness Pill -->
+      <div class="surface-elevated rounded-2xl p-3.5 flex items-center justify-between text-xs">
+        <span class="opacity-75">สถานะ Firebase SDK:</span>
+        <span id="login-fb-status" class="font-brand font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>พร้อมเชื่อมต่อ (xo-connect-laos)</span>
+        </span>
+      </div>
+
+      <!-- Open Google Login Button (No Email Hardcode, No PIN) -->
+      <div class="space-y-3 pt-1">
+        <button type="button" id="btn-google-login" onclick="handleGoogleLogin()" class="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-brand-600 to-teal-700 hover:from-brand-700 hover:to-teal-800 text-white font-bold text-sm shadow-lg shadow-brand-600/25 flex items-center justify-center gap-3 transition-transform active:scale-[0.98]">
+          <svg class="w-5 h-5 bg-white rounded-full p-0.5 text-slate-900" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+          </svg>
+          <span>เข้าสู่ระบบด้วย Google ทันที</span>
+        </button>
+
+        <p class="text-[11px] opacity-60">
+          รองรับทุกบัญชี Google • บันทึกสิทธิ์ผู้ดูแลระบบลง Firestore อัตโนมัติเมื่อเข้าสู่ระบบ
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 2: MAIN ADMIN DASHBOARD ==================== -->
+  <div id="dashboard-screen" class="hidden flex-1 flex flex-col">
+
+    <!-- Top Sticky Liquid Glass Header -->
+    <header class="sticky top-0 z-30 px-3 sm:px-6 pt-3 pb-2">
+      <div class="max-w-7xl mx-auto liquid-chrome rounded-full px-3.5 sm:px-5 py-2 flex items-center justify-between gap-2">
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-500 to-teal-700 flex items-center justify-center text-white font-brand font-extrabold text-sm shadow-sm flex-shrink-0">
+            XO
+          </div>
+          <div class="min-w-0">
+            <div class="font-brand font-extrabold text-sm sm:text-base tracking-tight leading-none truncate">XO CENTRAL ADMIN</div>
+            <div class="text-[10px] sm:text-[11px] opacity-65 truncate mt-0.5">Project: game-xo-laos • AppID: xo-connect-laos</div>
+          </div>
+        </div>
+
+        <!-- Connection Status + Refresh + Theme + Admin Profile -->
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+          <!-- Connection Status Badge -->
+          <div id="conn-badge" class="surface-elevated rounded-full px-2.5 sm:px-3 py-1.5 flex items-center gap-1.5 text-[11px] font-bold">
+            <span id="conn-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="conn-text" class="hidden sm:inline">Real-time Connected</span>
+            <span id="conn-text-mobile" class="sm:hidden">LIVE</span>
+          </div>
+
+          <!-- Refresh Button -->
+          <button type="button" onclick="refreshAllRealtimeStreams()" title="รีเฟรชการเชื่อมต่อ Real-time" class="surface-elevated hover:bg-brand-500/15 rounded-full w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center transition-transform active:rotate-180">
+            <svg class="w-4 h-4 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button type="button" onclick="toggleDarkMode()" title="สลับโหมดมืด/สว่าง" class="surface-elevated hover:bg-brand-500/15 rounded-full w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center">
+            <svg class="w-4 h-4 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
+
+          <!-- Admin Profile Pill -->
+          <div class="surface-elevated rounded-full pl-1.5 pr-2.5 py-1 flex items-center gap-2">
+            <img id="admin-avatar-img" src="" alt="Admin" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full object-cover bg-brand-600" onerror="this.style.display='none'" />
+            <span id="admin-display-email" class="hidden md:inline text-xs font-semibold max-w-[140px] truncate">admin@gmail.com</span>
+            <button type="button" onclick="confirmLogout()" class="text-[11px] font-bold text-rose-600 dark:text-rose-400 hover:underline pl-1">
+              ออก
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tab Strip -->
+      <div class="max-w-7xl mx-auto mt-2.5">
+        <div class="liquid-chrome rounded-full p-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar">
+          <button type="button" onclick="switchTab('control')" id="nav-tab-control" class="nav-tab-btn px-4 py-2 rounded-full text-xs font-bold bg-brand-600 text-white shadow-sm whitespace-nowrap flex items-center gap-1.5">
+            <span>ศูนย์ควบคุมกลาง</span>
+          </button>
+          <button type="button" onclick="switchTab('players')" id="nav-tab-players" class="nav-tab-btn px-4 py-2 rounded-full text-xs font-bold opacity-75 hover:opacity-100 whitespace-nowrap flex items-center gap-1.5">
+            <span>ผู้เล่น &amp; บัญชี</span>
+            <span id="badge-players-count" class="px-1.5 py-0.2 rounded-full bg-slate-500/20 text-[10px] font-brand">0</span>
+          </button>
+          <button type="button" onclick="switchTab('rooms')" id="nav-tab-rooms" class="nav-tab-btn px-4 py-2 rounded-full text-xs font-bold opacity-75 hover:opacity-100 whitespace-nowrap flex items-center gap-1.5">
+            <span>ห้องแข่ง &amp; คิว</span>
+            <span id="badge-rooms-count" class="px-1.5 py-0.2 rounded-full bg-slate-500/20 text-[10px] font-brand">0</span>
+          </button>
+          <button type="button" onclick="switchTab('announcements')" id="nav-tab-announcements" class="nav-tab-btn px-4 py-2 rounded-full text-xs font-bold opacity-75 hover:opacity-100 whitespace-nowrap flex items-center gap-1.5">
+            <span>ประกาศข่าวสาร</span>
+            <span id="badge-ann-count" class="px-1.5 py-0.2 rounded-full bg-slate-500/20 text-[10px] font-brand">0</span>
+          </button>
+          <button type="button" onclick="switchTab('support')" id="nav-tab-support" class="nav-tab-btn px-4 py-2 rounded-full text-xs font-bold opacity-75 hover:opacity-100 whitespace-nowrap flex items-center gap-1.5">
+            <span>แจ้งปัญหา &amp; Logs</span>
+            <span id="badge-open-tickets" class="hidden px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-brand">0</span>
+          </button>
+          <button type="button" onclick="switchTab('audit')" id="nav-tab-audit" class="nav-tab-btn px-4 py-2 rounded-full text-xs font-bold opacity-75 hover:opacity-100 whitespace-nowrap flex items-center gap-1.5">
+            <span>ประวัติแอดมิน (Audit)</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Content Container -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 space-y-5">
+
+      <!-- Real-Time KPI Summary Row -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="liquid-glass rounded-[1.75rem] p-4 flex items-center justify-between">
+          <div>
+            <div class="text-xs opacity-65">ผู้เล่นออนไลน์ตอนนี้</div>
+            <div id="kpi-online-players" class="font-brand font-extrabold text-2xl sm:text-3xl text-emerald-600 dark:text-emerald-400 mt-0.5">0</div>
+            <div id="kpi-total-players" class="text-[11px] opacity-60 mt-0.5">ทั้งหมด 0 บัญชี</div>
+          </div>
+          <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/></svg>
+          </div>
+        </div>
+
+        <div class="liquid-glass rounded-[1.75rem] p-4 flex items-center justify-between">
+          <div>
+            <div class="text-xs opacity-65">ห้องแข่ง &amp; คิวรอจับคู่</div>
+            <div id="kpi-active-rooms" class="font-brand font-extrabold text-2xl sm:text-3xl text-brand-600 dark:text-brand-400 mt-0.5">0</div>
+            <div id="kpi-queue-count" class="text-[11px] opacity-60 mt-0.5">รอจับคู่ 0 คน</div>
+          </div>
+          <div class="w-11 h-11 rounded-2xl bg-brand-500/15 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+        </div>
+
+        <div class="liquid-glass rounded-[1.75rem] p-4 flex items-center justify-between">
+          <div>
+            <div class="text-xs opacity-65">Ticket แจ้งปัญหา (Open)</div>
+            <div id="kpi-open-tickets" class="font-brand font-extrabold text-2xl sm:text-3xl text-amber-500 mt-0.5">0</div>
+            <div id="kpi-total-tickets" class="text-[11px] opacity-60 mt-0.5">ทั้งหมด 0 รายการ</div>
+          </div>
+          <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          </div>
+        </div>
+
+        <div class="liquid-glass rounded-[1.75rem] p-4 flex items-center justify-between">
+          <div>
+            <div class="text-xs opacity-65">บัญชีที่ถูกจำกัด/แบน</div>
+            <div id="kpi-restricted-accounts" class="font-brand font-extrabold text-2xl sm:text-3xl text-rose-500 mt-0.5">0</div>
+            <div id="kpi-policy-state" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">ระบบเปิดปกติ</div>
+          </div>
+          <div class="w-11 h-11 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 1: CENTRAL CONTROL POLICY ==================== -->
+      <section id="panel-control" class="tab-panel space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+          <!-- Left Column: Emergency & Maintenance Switches (7 cols) -->
+          <div class="lg:col-span-7 liquid-glass rounded-[2rem] p-5 sm:p-6 space-y-5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold">สวิตช์ควบคุมฉุกเฉิน &amp; ปิดปรับปรุงระบบ</h2>
+                <p class="text-xs opacity-70">ซิงค์ตรงไปยัง <code class="font-mono text-brand-600 dark:text-brand-400">centralControl/policy</code> แบบ Real-time</p>
+              </div>
+              <span id="policy-last-updated" class="text-[11px] font-brand opacity-65">อัปเดตล่าสุด: --</span>
+            </div>
+
+            <!-- 3 Critical Switches -->
+            <div class="space-y-3">
+              <!-- Master Kill Switch -->
+              <div class="surface-elevated rounded-2xl p-4 flex items-center justify-between gap-3 border-l-4 border-rose-500">
+                <div>
+                  <div class="text-sm font-extrabold text-rose-600 dark:text-rose-400">Master Kill Switch (ปิดระบบทั้งหมดทันที)</div>
+                  <div class="text-xs opacity-75 mt-0.5">ปิดการเข้าใช้งานทุกโหมดทั้งแอปฝั่งผู้เล่นทันที</div>
+                </div>
+                <button type="button" role="switch" aria-checked="false" id="sw-masterKillSwitch" onclick="togglePolicyBool('masterKillSwitch')" class="toggle-switch bg-slate-300 dark:bg-slate-700">
+                  <span class="toggle-switch-knob"></span>
+                </button>
+              </div>
+
+              <!-- Emergency Maintenance -->
+              <div class="surface-elevated rounded-2xl p-4 flex items-center justify-between gap-3 border-l-4 border-amber-500">
+                <div>
+                  <div class="text-sm font-extrabold text-amber-600 dark:text-amber-400">Emergency Maintenance (ปิดปรับปรุงฉุกเฉิน)</div>
+                  <div class="text-xs opacity-75 mt-0.5">แสดงหน้าจอแจ้งปิดปรับปรุงฉุกเฉินและระงับการเริ่มแมตช์ใหม่</div>
+                </div>
+                <button type="button" role="switch" aria-checked="false" id="sw-emergencyMaintenance" onclick="togglePolicyBool('emergencyMaintenance')" class="toggle-switch bg-slate-300 dark:bg-slate-700">
+                  <span class="toggle-switch-knob"></span>
+                </button>
+              </div>
+
+              <!-- Scheduled Maintenance -->
+              <div class="surface-elevated rounded-2xl p-4 flex items-center justify-between gap-3 border-l-4 border-sky-500">
+                <div>
+                  <div class="text-sm font-extrabold text-sky-600 dark:text-sky-400">Scheduled Maintenance (ปิดปรับปรุงตามกำหนดเวลา)</div>
+                  <div class="text-xs opacity-75 mt-0.5">แสดงตารางเวลาเริ่มต้น-สิ้นสุด และเวลาเปิดระบบคืนให้ผู้เล่นเห็น</div>
+                </div>
+                <button type="button" role="switch" aria-checked="false" id="sw-scheduledMaintenance" onclick="togglePolicyBool('scheduledMaintenance')" class="toggle-switch bg-slate-300 dark:bg-slate-700">
+                  <span class="toggle-switch-knob"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Maintenance Timing & Notice Form -->
+            <div class="surface-elevated rounded-2xl p-4 space-y-3.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider opacity-75">ตั้งเวลาปิด-เปิดปรับปรุง &amp; ข้อความประกาศ</div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold mb-1 opacity-80">เวลาเริ่มต้น (maintenanceStart)</label>
+                  <input id="inp-maintenanceStart" type="text" placeholder="เช่น 22:00 น." class="w-full rounded-xl px-3.5 py-2.5 text-xs bg-white/80 dark:bg-slate-900/80 border border-slate-500/20 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold mb-1 opacity-80">เวลาสิ้นสุด (maintenanceEnd)</label>
+                  <input id="inp-maintenanceEnd" type="text" placeholder="เช่น 23:30 น." class="w-full rounded-xl px-3.5 py-2.5 text-xs bg-white/80 dark:bg-slate-900/80 border border-slate-500/20 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold mb-1 opacity-80">เปิดระบบคืน (reopenTime)</label>
+                  <input id="inp-reopenTime" type="text" placeholder="เช่น 23:30 น. วันนี้" class="w-full rounded-xl px-3.5 py-2.5 text-xs bg-white/80 dark:bg-slate-900/80 border border-slate-500/20 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold mb-1 opacity-80">ข้อความประกาศแจ้งผู้เล่น (maintenanceNotice)</label>
+                <textarea id="inp-maintenanceNotice" rows="2" placeholder="พิมพ์ข้อความประกาศที่จะแสดงบนหน้าหลักและหน้าจอปิดปรับปรุงของแอปผู้เล่น..." class="w-full rounded-xl p-3 text-xs bg-white/80 dark:bg-slate-900/80 border border-slate-500/20 focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+              </div>
+
+              <div class="flex items-center justify-end gap-2 pt-1">
+                <button type="button" onclick="clearMaintenanceNotice()" class="px-4 py-2.5 rounded-full surface-elevated text-xs font-bold hover:opacity-80">
+                  ล้างข้อความประกาศ
+                </button>
+                <button type="button" onclick="saveMaintenanceDetails()" class="px-6 py-2.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-md">
+                  บันทึกเวลาและประกาศ
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Granular Feature Switches (5 cols) -->
+          <div class="lg:col-span-5 liquid-glass rounded-[2rem] p-5 sm:p-6 space-y-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold">เปิด-ปิดรายฟีเจอร์ (Feature Toggles)</h2>
+              <p class="text-xs opacity-70">กดสวิตช์เพื่อสั่งเปิด/ปิดฟีเจอร์ในแอปฝั่งผู้เล่นทันที</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <!-- onlinePlayEnabled -->
+              <div class="surface-elevated rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs sm:text-sm font-bold">โหมดแข่งขันออนไลน์ (onlinePlayEnabled)</div>
+                  <div class="text-[11px] opacity-65">เปิด/ปิดระบบออนไลน์ทั้งหมด</div>
+                </div>
+                <button type="button" role="switch" aria-checked="true" id="sw-onlinePlayEnabled" onclick="togglePolicyBool('onlinePlayEnabled')" class="toggle-switch bg-brand-600">
+                  <span class="toggle-switch-knob"></span>
+                </button>
+              </div>
+
+              <!-- quickMatchEnabled -->
+              <div class="surface-elevated rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs sm:text-sm font-bold">ระบบจับคู่ด่วน (quickMatchEnabled)</div>
+                  <div class="text-[11px] opacity-65">เปิด/ปิดปุ่มจับคู่อัตโนมัติ</div>
+                </div>
+                <button type="button" role="switch" aria-checked="true" id="sw-quickMatchEnabled" onclick="togglePolicyBool('quickMatchEnabled')" class="toggle-switch bg-brand-600">
+                  <span class="toggle-switch-knob"></span>
+                </button>
+              </div>
+
+              <!-- privateRoomsEnabled -->
+              <div class="surface-elevated rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs sm:text-sm font-bold">ห้องแข่งขันส่วนตัว (privateRoomsEnabled)</div>
+                  <div class="text-[11px] opacity-65">เปิด/ปิดการสร้างและเข้าห้องด้วยรหัส</div>
+                </div>
+                <button type="button" role="switch" aria-checked="true" id="sw-privateRoomsEnabled" onclick="togglePolicyBool('privateRoomsEnabled')" class="toggle-switch bg-brand-600">
+                  <span class="toggle-switch-knob"></span>
+                </button>
+              </div>
+
+              <!-- friendsSystemEnabled -->
+              <div class="surface-elevated rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs sm:text-sm font-bold">ระบบเพื่อนและคำเชิญ (friendsSystemEnabled)</div>
+                  <div class="text-[11px] opacity-65">เปิด/ปิดการค้นหาเพื่อนและชวนแข่ง</div>
+                </div>
+                <button type="button" role="switch" aria-checked="true" id="sw-friendsSystemEnabled" onclick="togglePolicyBool('friendsSystemEnabled')" class="toggle-switch bg-brand-600">
+                  <span class="toggle-switch-knob"></span>
+                </button>
+              </div>
+
+              <!-- chatEnabled -->
+              <div class="surface-elevated rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs sm:text-sm font-bold">แชทในห้องแข่งขัน (chatEnabled)</div>
+                  <div class="text-[11px] opacity-65">เปิด/ปิดการส่งข้อความและอีโมจิในเกม</div>
+                </div>
+                <button type="button" role="switch" aria-checked="true" id="sw-chatEnabled" onclick="togglePolicyBool('chatEnabled')" class="toggle-switch bg-brand-600">
+                  <span class="toggle-switch-knob"></span>
+                </button>
+              </div>
+
+              <!-- guestAiOfflineAllowed -->
+              <div class="surface-elevated rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs sm:text-sm font-bold">เล่น AI / ออฟไลน์ช่วงปิดปรับปรุง (guestAiOfflineAllowed)</div>
+                  <div class="text-[11px] opacity-65">อนุญาตให้เล่น AI และ 2 คนออฟไลน์ระหว่าง Maintenance</div>
+                </div>
+                <button type="button" role="switch" aria-checked="true" id="sw-guestAiOfflineAllowed" onclick="togglePolicyBool('guestAiOfflineAllowed')" class="toggle-switch bg-brand-600">
+                  <span class="toggle-switch-knob"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: PLAYERS & ACCOUNT CONTROLS ==================== -->
+      <section id="panel-players" class="tab-panel hidden space-y-4">
+        <div class="liquid-glass rounded-[2rem] p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold">จัดการผู้เล่น คะแนน และสถานะบัญชี</h2>
+              <p class="text-xs opacity-70">ค้นหาจากชื่อผู้เล่น, UID หรือ Player Code (เช่น <span class="font-brand font-bold">CMPS-...</span>)</p>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" onclick="setPlayerFilter('all')" id="pfilter-all" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-600 text-white">ทั้งหมด</button>
+              <button type="button" onclick="setPlayerFilter('online')" id="pfilter-online" class="px-3.5 py-1.5 rounded-full text-xs font-bold surface-elevated">ออนไลน์</button>
+              <button type="button" onclick="setPlayerFilter('restricted')" id="pfilter-restricted" class="px-3.5 py-1.5 rounded-full text-xs font-bold surface-elevated">ถูกจำกัด/แบน</button>
+            </div>
+          </div>
+
+          <!-- Search Input -->
+          <div class="relative">
+            <input id="player-search-input" type="text" oninput="renderPlayersList()" placeholder="พิมพ์ชื่อผู้เล่น, รหัส CMPS-XXXXXXX หรือ UID เพื่อค้นหา..." class="w-full surface-elevated rounded-full pl-11 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <svg class="w-5 h-5 opacity-50 absolute left-4 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+
+          <!-- Players List -->
+          <div id="players-list-container" class="space-y-2.5">
+            <div class="text-center text-xs opacity-60 py-8">กำลังโหลดข้อมูลผู้เล่น...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: LIVE ROOMS & MATCHMAKING QUEUE ==================== -->
+      <section id="panel-rooms" class="tab-panel hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Active & Waiting Rooms (8 cols) -->
+          <div class="lg:col-span-8 liquid-glass rounded-[2rem] p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold">ห้องแข่งขันออนไลน์ Real-time (<code class="font-mono text-xs">rooms</code>)</h2>
+                <p class="text-xs opacity-70">ตรวจสอบห้องที่กำลังแข่งขันหรือรอผู้เล่น พร้อมปุ่ม Force Close เคลียร์ห้องค้าง</p>
+              </div>
+              <button type="button" onclick="cleanupStaleRooms()" class="px-4 py-2 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 text-xs font-bold">
+                ล้างห้องค้างเกิน 30 นาที
+              </button>
+            </div>
+
+            <div id="rooms-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="col-span-full text-center text-xs opacity-60 py-8">ไม่มีห้องแข่งขันในระบบขณะนี้</div>
+            </div>
+          </div>
+
+          <!-- Matchmaking Queue (4 cols) -->
+          <div class="lg:col-span-4 liquid-glass rounded-[2rem] p-5 sm:p-6 space-y-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold">คิวรอจับคู่ด่วน (<code class="font-mono text-xs">matchmaking</code>)</h2>
+              <p class="text-xs opacity-70">ผู้เล่นที่กำลังรอจับคู่อัตโนมัติ</p>
+            </div>
+
+            <div id="matchmaking-list-container" class="space-y-2.5">
+              <div class="text-center text-xs opacity-60 py-8">ไม่มีผู้เล่นในคิวรอจับคู่</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: ANNOUNCEMENTS ==================== -->
+      <section id="panel-announcements" class="tab-panel hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Create / Edit Form (5 cols) -->
+          <div class="lg:col-span-5 liquid-glass rounded-[2rem] p-5 sm:p-6 space-y-4 h-fit">
+            <div class="flex items-center justify-between">
+              <h2 id="ann-form-title" class="text-base sm:text-lg font-extrabold">สร้างประกาศข่าวสารใหม่</h2>
+              <button type="button" id="btn-ann-cancel-edit" onclick="resetAnnouncementForm()" class="hidden text-xs font-bold text-rose-500">ยกเลิกแก้ไข</button>
+            </div>
+
+            <input type="hidden" id="ann-edit-id" value="" />
+
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold mb-1">หัวข้อประกาศ</label>
+                <input id="ann-title" type="text" maxlength="90" placeholder="เช่น อัปเดตระบบจัดอันดับประจำสัปดาห์..." class="w-full surface-elevated rounded-2xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1">รายละเอียดประกาศ</label>
+                <textarea id="ann-message" rows="3" maxlength="500" placeholder="เนื้อหาประกาศที่จะแสดงบนหน้าหลักของแอปผู้เล่น..." class="w-full surface-elevated rounded-2xl p-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold mb-1">ระดับความสำคัญ</label>
+                  <select id="ann-severity" class="w-full surface-elevated rounded-2xl px-3.5 py-2.5 text-xs font-bold focus:outline-none">
+                    <option value="info">ทั่วไป (Info)</option>
+                    <option value="warning">แจ้งเตือน / ปรับปรุง (Warning)</option>
+                    <option value="critical">ด่วนมาก (Critical)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1">ลำดับแสดงผล (Priority)</label>
+                  <input id="ann-priority" type="number" value="10" min="0" max="999" class="w-full surface-elevated rounded-2xl px-3.5 py-2.5 text-xs font-brand font-bold focus:outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1">เวลาเปิดคืน / หมายเหตุเวลา (ไม่บังคับ)</label>
+                <input id="ann-reopenTime" type="text" placeholder="เช่น 21:00 น." class="w-full surface-elevated rounded-2xl px-4 py-2.5 text-xs focus:outline-none" />
+              </div>
+
+              <div class="flex items-center justify-between surface-elevated rounded-2xl p-3">
+                <span class="text-xs font-bold">เปิดแสดงผลในแอปผู้เล่นทันที</span>
+                <button type="button" role="switch" aria-checked="true" id="sw-ann-active" onclick="toggleAnnActiveSwitch()" class="toggle-switch bg-brand-600">
+                  <span class="toggle-switch-knob"></span>
+                </button>
+              </div>
+
+              <button type="button" onclick="saveAnnouncement()" class="w-full py-3.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-md">
+                บันทึกประกาศข่าวสาร
+              </button>
+            </div>
+          </div>
+
+          <!-- Announcements List (7 cols) -->
+          <div class="lg:col-span-7 liquid-glass rounded-[2rem] p-5 sm:p-6 space-y-4">
+            <h2 class="text-base sm:text-lg font-extrabold">รายการประกาศทั้งหมด (<code class="font-mono text-xs">announcements</code>)</h2>
+            <div id="announcements-list-container" class="space-y-3">
+              <div class="text-center text-xs opacity-60 py-8">ยังไม่มีประกาศข่าวสาร</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: SUPPORT REPORTS & SYSTEM LOGS ==================== -->
+      <section id="panel-support" class="tab-panel hidden space-y-4">
+        <!-- Sub-Tab Switcher -->
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="switchSupportSubTab('tickets')" id="subtab-tickets" class="px-4 py-2 rounded-full text-xs font-bold bg-brand-600 text-white">
+            รายการแจ้งปัญหาผู้เล่น (supportReports)
+          </button>
+          <button type="button" onclick="switchSupportSubTab('syslogs')" id="subtab-syslogs" class="px-4 py-2 rounded-full text-xs font-bold surface-elevated">
+            บันทึกสเปกเครื่อง &amp; Error Logs (systemLogs)
+          </button>
+        </div>
+
+        <!-- Sub-Panel A: Support Tickets -->
+        <div id="subpanel-tickets" class="liquid-glass rounded-[2rem] p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold">ศูนย์รับแจ้งปัญหาและตอบกลับผู้เล่น</h2>
+              <p class="text-xs opacity-70">ตรวจสอบภาพหน้าจอ สเปกเครื่อง Error Log และส่งคำตอบกลับไปที่หน้าจอผู้เล่นทันที</p>
+            </div>
+
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" onclick="setTicketFilter('all')" id="tfilter-all" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-600 text-white">ทั้งหมด</button>
+              <button type="button" onclick="setTicketFilter('open')" id="tfilter-open" class="px-3.5 py-1.5 rounded-full text-xs font-bold surface-elevated">Open</button>
+              <button type="button" onclick="setTicketFilter('in_progress')" id="tfilter-in_progress" class="px-3.5 py-1.5 rounded-full text-xs font-bold surface-elevated">In Progress</button>
+              <button type="button" onclick="setTicketFilter('resolved')" id="tfilter-resolved" class="px-3.5 py-1.5 rounded-full text-xs font-bold surface-elevated">Resolved</button>
+            </div>
+          </div>
+
+          <div id="tickets-list-container" class="space-y-3">
+            <div class="text-center text-xs opacity-60 py-8">ยังไม่มีรายการแจ้งปัญหา</div>
+          </div>
+        </div>
+
+        <!-- Sub-Panel B: System Logs -->
+        <div id="subpanel-syslogs" class="hidden liquid-glass rounded-[2rem] p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold">บันทึกข้อผิดพลาดและข้อมูลอุปกรณ์ (<code class="font-mono text-xs">systemLogs</code>)</h2>
+              <p class="text-xs opacity-70">ข้อมูล Diagnostics และ Client Error ที่ส่งมาจากแอปผู้เล่นแบบ Real-time</p>
+            </div>
+          </div>
+
+          <div id="syslogs-list-container" class="space-y-2.5 max-h-[65vh] overflow-y-auto pr-1">
+            <div class="text-center text-xs opacity-60 py-8">ยังไม่มีบันทึก systemLogs</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6: ADMIN AUDIT LOGS ==================== -->
+      <section id="panel-audit" class="tab-panel hidden space-y-4">
+        <div class="liquid-glass rounded-[2rem] p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold">ประวัติการทำงานของแอดมิน (<code class="font-mono text-xs">auditLogs</code>)</h2>
+              <p class="text-xs opacity-70">บันทึกทุกการกดสวิตช์ การเปลี่ยนสถานะบัญชี และการแก้ไขคะแนนอัตโนมัติ</p>
+            </div>
+            <input id="audit-search-input" type="text" oninput="renderAuditLogs()" placeholder="ค้นหาอีเมลแอดมิน หรือรายการ..." class="surface-elevated rounded-full px-4 py-2 text-xs w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+
+          <div id="audit-logs-container" class="space-y-2.5 max-h-[68vh] overflow-y-auto pr-1">
+            <div class="text-center text-xs opacity-60 py-8">ยังไม่มีประวัติการทำงาน</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <div id="modal-backdrop" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+
+    <!-- Modal 1: Player Account Control & Score Editor -->
+    <div id="modal-player-control" class="hidden modal-box liquid-chrome w-full max-w-xl rounded-[2.25rem] p-6 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 id="mp-player-name" class="text-lg font-extrabold">จัดการบัญชีผู้เล่น</h3>
+          <p id="mp-player-meta" class="text-xs font-brand opacity-70">UID: -- • Code: --</p>
+        </div>
+        <button type="button" onclick="closeModals()" class="surface-elevated w-9 h-9 rounded-full flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <input type="hidden" id="mp-uid" value="" />
+
+      <!-- Section A: Account Status Control (accountControls/{uid}) -->
+      <div class="surface-elevated rounded-2xl p-4 space-y-3">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+          สถานะบัญชีแบบ Real-time (accountControls)
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" onclick="selectModalAccountStatus('active')" id="mp-st-active" class="py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+            Active (ปกติ)
+          </button>
+          <button type="button" onclick="selectModalAccountStatus('restricted')" id="mp-st-restricted" class="py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-transparent surface-elevated">
+            Restricted
+          </button>
+          <button type="button" onclick="selectModalAccountStatus('suspended')" id="mp-st-suspended" class="py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-transparent surface-elevated">
+            Suspended
+          </button>
+          <button type="button" onclick="selectModalAccountStatus('banned')" id="mp-st-banned" class="py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-transparent surface-elevated">
+            Banned (แบน)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold mb-1">เหตุผล (reason)</label>
+            <input id="mp-reason" type="text" placeholder="ระบุเหตุผลที่จำกัด/แบนบัญชี..." class="w-full rounded-xl px-3.5 py-2.5 text-xs bg-white/80 dark:bg-slate-900/80 border border-slate-500/20 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1">วันหมดอายุ / ระยะเวลา (until)</label>
+            <input id="mp-until" type="text" placeholder="เช่น 2026-12-31 หรือ ถาวร" class="w-full rounded-xl px-3.5 py-2.5 text-xs bg-white/80 dark:bg-slate-900/80 border border-slate-500/20 focus:outline-none" />
+          </div>
+        </div>
+
+        <button type="button" onclick="saveAccountControl()" class="w-full py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-extrabold">
+          บันทึกสถานะบัญชีทันที
+        </button>
+      </div>
+
+      <!-- Section B: Transactional Score & Stats Editor (players/{uid}) -->
+      <div class="surface-elevated rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+            แก้ไขคะแนนและสถิติ (runTransaction)
+          </span>
+          <span class="text-[10px] opacity-65">ป้องกันข้อมูลชนกันอัตโนมัติ</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold mb-1">คะแนนรวม (points)</label>
+            <input id="mp-points" type="number" class="w-full rounded-xl px-3 py-2 text-xs font-brand font-bold bg-white/80 dark:bg-slate-900/80 border border-slate-500/20" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1">รายวัน (dailyPoints)</label>
+            <input id="mp-dailyPoints" type="number" class="w-full rounded-xl px-3 py-2 text-xs font-brand font-bold bg-white/80 dark:bg-slate-900/80 border border-slate-500/20" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1">รายสัปดาห์ (weeklyPoints)</label>
+            <input id="mp-weeklyPoints" type="number" class="w-full rounded-xl px-3 py-2 text-xs font-brand font-bold bg-white/80 dark:bg-slate-900/80 border border-slate-500/20" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold mb-1 text-emerald-600 dark:text-emerald-400">ชนะ (wins)</label>
+            <input id="mp-wins" type="number" min="0" class="w-full rounded-xl px-3 py-2 text-xs font-brand font-bold bg-white/80 dark:bg-slate-900/80 border border-slate-500/20" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1 text-rose-500">แพ้ (losses)</label>
+            <input id="mp-losses" type="number" min="0" class="w-full rounded-xl px-3 py-2 text-xs font-brand font-bold bg-white/80 dark:bg-slate-900/80 border border-slate-500/20" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1 text-amber-500">เสมอ (draws)</label>
+            <input id="mp-draws" type="number" min="0" class="w-full rounded-xl px-3 py-2 text-xs font-brand font-bold bg-white/80 dark:bg-slate-900/80 border border-slate-500/20" />
+          </div>
+        </div>
+
+        <button type="button" onclick="savePlayerStatsTransaction()" class="w-full py-3 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold shadow-md">
+          บันทึกคะแนนและสถิติด้วย Transaction
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal 2: Support Ticket Detail, Diagnostics & Reply Modal -->
+    <div id="modal-ticket-detail" class="hidden modal-box liquid-chrome w-full max-w-2xl rounded-[2.25rem] p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <span id="mt-ticket-id" class="font-brand text-xs font-extrabold text-brand-600 dark:text-brand-400">ID: --</span>
+          <h3 id="mt-subject" class="text-lg font-extrabold mt-0.5">หัวข้อแจ้งปัญหา</h3>
+        </div>
+        <button type="button" onclick="closeModals()" class="surface-elevated w-9 h-9 rounded-full flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <input type="hidden" id="mt-id" value="" />
+
+      <!-- Reporter & Device Info -->
+      <div class="surface-elevated rounded-2xl p-3.5 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+        <div>
+          <div class="opacity-60 text-[10px]">ผู้แจ้ง</div>
+          <div id="mt-reporter" class="font-bold truncate mt-0.5">--</div>
+        </div>
+        <div>
+          <div class="opacity-60 text-[10px]">รุ่นมือถือ</div>
+          <div id="mt-device" class="font-brand font-bold truncate mt-0.5">--</div>
+        </div>
+        <div>
+          <div class="opacity-60 text-[10px]">ระบบปฏิบัติการ</div>
+          <div id="mt-os" class="font-brand font-bold truncate mt-0.5">--</div>
+        </div>
+        <div>
+          <div class="opacity-60 text-[10px]">เวอร์ชันแอป</div>
+          <div id="mt-appver" class="font-brand font-bold truncate mt-0.5">--</div>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="surface-elevated rounded-2xl p-4 space-y-1.5">
+        <div class="text-[11px] font-bold opacity-65">รายละเอียดปัญหาจากผู้เล่น:</div>
+        <p id="mt-description" class="text-xs sm:text-sm leading-relaxed whitespace-pre-wrap"></p>
+      </div>
+
+      <!-- Attached Screenshot (If Any) -->
+      <div id="mt-screenshot-section" class="hidden surface-elevated rounded-2xl p-3.5 space-y-2">
+        <div class="text-xs font-bold">ภาพหน้าจอที่ผู้เล่นแนบมา (คลิกเพื่อขยาย):</div>
+        <img id="mt-screenshot-img" src="" alt="Player Screenshot" onclick="openImageZoom(this.src)" class="max-h-64 rounded-xl border border-slate-500/20 cursor-zoom-in object-contain mx-auto" />
+      </div>
+
+      <!-- Diagnostics & Error Logs Accordion -->
+      <div id="mt-diag-section" class="surface-elevated rounded-2xl p-3.5 space-y-2">
+        <div class="text-xs font-bold text-sky-600 dark:text-sky-400">ข้อมูล Diagnostics &amp; Error Logs</div>
+        <pre id="mt-diag-json" class="text-[11px] font-mono opacity-80 bg-black/5 dark:bg-white/5 rounded-xl p-3 overflow-x-auto max-h-40"></pre>
+      </div>
+
+      <!-- Previous Admin Replies -->
+      <div id="mt-replies-history" class="space-y-2"></div>
+
+      <!-- Admin Reply & Status Update Form -->
+      <div class="surface-elevated rounded-2xl p-4 space-y-3 border border-brand-500/30">
+        <div class="flex items-center justify-between gap-2">
+          <label class="text-xs font-extrabold text-brand-600 dark:text-brand-400">ตอบกลับผู้เล่น (ส่งตรงเข้าแอปผู้เล่นทันที)</label>
+          <select id="mt-status-select" class="rounded-full px-3 py-1.5 text-xs font-bold bg-white dark:bg-slate-900 border border-slate-500/25">
+            <option value="open">สถานะ: Open</option>
+            <option value="in_progress">สถานะ: In Progress</option>
+            <option value="resolved">สถานะ: Resolved (แก้ไขแล้ว)</option>
+          </select>
+        </div>
+
+        <textarea id="mt-reply-input" rows="3" placeholder="พิมพ์ข้อความตอบกลับผู้เล่น..." class="w-full rounded-xl p-3 text-xs bg-white/90 dark:bg-slate-900/90 border border-slate-500/20 focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+
+        <button type="button" onclick="submitTicketReplyTransaction()" class="w-full py-3 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold shadow-md">
+          ส่งคำตอบกลับและอัปเดตสถานะ Ticket
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal 3: Fullscreen Image Zoom -->
+    <div id="modal-image-zoom" class="hidden modal-box max-w-4xl w-full p-2 text-center space-y-3">
+      <img id="zoomed-image-el" src="" alt="Zoomed Screenshot" class="max-h-[82vh] mx-auto rounded-2xl shadow-2xl" />
+      <button type="button" onclick="closeModals()" class="px-6 py-2.5 rounded-full bg-white text-slate-900 text-xs font-extrabold shadow-lg">
+        ปิดรูปภาพ
+      </button>
+    </div>
+
+    <!-- Modal 4: Custom Confirmation Modal (No browser alert/confirm) -->
+    <div id="modal-confirm" class="hidden modal-box liquid-chrome w-full max-w-sm rounded-[2rem] p-6 text-center space-y-4">
+      <h3 id="confirm-title" class="text-lg font-extrabold">ยืนยันการทำรายการ</h3>
+      <p id="confirm-msg" class="text-xs sm:text-sm opacity-75">คุณแน่ใจหรือไม่?</p>
+      <div class="flex items-center gap-2.5 pt-1">
+        <button type="button" onclick="closeModals()" class="flex-1 py-3 rounded-full surface-elevated text-xs font-bold">ยกเลิก</button>
+        <button type="button" id="confirm-ok-btn" class="flex-1 py-3 rounded-full bg-rose-600 text-white text-xs font-bold">ยืนยัน</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== FIREBASE MODULAR SDK v11 & ADMIN ENGINE ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      collection,
+      runTransaction
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* ==========================================================================
+       1. FIREBASE CONFIGURATION (MATCHING PLAYER APP EXACTLY)
+       ========================================================================== */
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCEGy4SbGPrxZkT50Ikl7Foo_K5UU-JYeg",
+      authDomain: "game-xo-laos.firebaseapp.com",
+      projectId: "game-xo-laos",
+      storageBucket: "game-xo-laos.firebasestorage.app",
+      messagingSenderId: "1008531172825",
+      appId: "1:1008531172825:web:b6d5f932a69207db1f7dc8",
+      measurementId: "G-33L7ET1KGX"
+    };
+
+    const APP_ID = typeof __app_id !== "undefined" && __app_id ? __app_id : "xo-connect-laos";
+
+    function resolveFirebaseConfig() {
+      if (typeof __firebase_config !== "undefined" && __firebase_config) {
+        try {
+          const parsed = typeof __firebase_config === "string" ? JSON.parse(__firebase_config) : __firebase_config;
+          if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+        } catch (e) {}
+      }
+      return DEFAULT_FIREBASE_CONFIG;
+    }
+
+    const fbApp = initializeApp(resolveFirebaseConfig());
+    const auth = getAuth(fbApp);
+    const db = getFirestore(fbApp);
+
+    /* ==========================================================================
+       2. CENTRALIZED REAL-TIME STATE & LISTENER LIFECYCLE MANAGER
+       ========================================================================== */
+    const adminState = {
+      user: null,
+      activeTab: "control",
+      supportSubTab: "tickets",
+      playerFilter: "all",
+      ticketFilter: "all",
+      modalAccountStatus: "active",
+
+      // Live Collections
+      policy: {
+        masterKillSwitch: false,
+        emergencyMaintenance: false,
+        scheduledMaintenance: false,
+        maintenanceMode: false,
+        maintenanceStart: "",
+        maintenanceEnd: "",
+        reopenTime: "",
+        maintenanceNotice: "",
+        onlinePlayEnabled: true,
+        quickMatchEnabled: true,
+        privateRoomsEnabled: true,
+        friendsSystemEnabled: true,
+        chatEnabled: true,
+        guestAiOfflineAllowed: true,
+        updatedAt: null,
+        updatedBy: ""
+      },
+      players: [],
+      accountControls: {}, // uid -> control doc
+      rooms: [],
+      matchmaking: [],
+      announcements: [],
+      supportReports: [],
+      systemLogs: [],
+      auditLogs: []
+    };
+
+    // Prevents memory leaks by tracking and cleanly tearing down all onSnapshot listeners
+    const ListenerManager = {
+      unsubs: [],
+      register(unsubFn) {
+        if (typeof unsubFn === "function") {
+          this.unsubs.push(unsubFn);
+        }
+      },
+      clearAll() {
+        while (this.unsubs.length > 0) {
+          const fn = this.unsubs.pop();
+          try { fn(); } catch (e) {}
+        }
+      }
+    };
+
+    /* ==========================================================================
+       3. HELPERS & UI UTILITIES
+       ========================================================================== */
+    function escapeHTML(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatTime(isoOrMs) {
+      if (!isoOrMs) return "--";
+      const d = new Date(isoOrMs);
+      if (Number.isNaN(d.getTime())) return String(isoOrMs);
+      return d.toLocaleString("th-TH", {
+        day: "2-digit",
+        month: "short",
+        year: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    let toastTimeout = null;
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+      const colorClass =
+        type === "success" ? "bg-emerald-600 text-white" :
+        type === "error" ? "bg-rose-600 text-white" :
+        "bg-slate-900 dark:bg-white text-white dark:text-slate-900";
+
+      const el = document.createElement("div");
+      el.className = `px-5 py-3 rounded-full text-xs font-extrabold shadow-xl text-center transition-all ${colorClass}`;
+      el.textContent = message;
+      container.innerHTML = "";
+      container.appendChild(el);
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        if (el.parentNode) el.remove();
+      }, 3200);
+    }
+
+    function setConnectionBadge(connected, label = "Real-time Connected") {
+      const dot = document.getElementById("conn-dot");
+      const text = document.getElementById("conn-text");
+      const mob = document.getElementById("conn-text-mobile");
+      if (dot) {
+        dot.className = connected
+          ? "w-2 h-2 rounded-full bg-emerald-500 animate-pulse"
+          : "w-2 h-2 rounded-full bg-rose-500";
+      }
+      if (text) text.textContent = label;
+      if (mob) mob.textContent = connected ? "LIVE" : "OFFLINE";
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      try { localStorage.setItem("xo_admin_dark", isDark ? "1" : "0"); } catch (e) {}
+    }
+
+    function initTheme() {
+      try {
+        const saved = localStorage.getItem("xo_admin_dark");
+        if (saved === "1" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    }
+
+    function openModal(modalId) {
+      const backdrop = document.getElementById("modal-backdrop");
+      backdrop.classList.remove("hidden");
+      document.querySelectorAll(".modal-box").forEach(m => m.classList.add("hidden"));
+      const target = document.getElementById(modalId);
+      if (target) target.classList.remove("hidden");
+    }
+
+    function closeModals() {
+      const backdrop = document.getElementById("modal-backdrop");
+      backdrop.classList.add("hidden");
+      document.querySelectorAll(".modal-box").forEach(m => m.classList.add("hidden"));
+    }
+
+    function openConfirmModal(title, msg, onConfirm) {
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-msg").textContent = msg;
+      const okBtn = document.getElementById("confirm-ok-btn");
+      okBtn.onclick = () => {
+        closeModals();
+        onConfirm();
+      };
+      openModal("modal-confirm");
+    }
+
+    function openImageZoom(src) {
+      if (!src) return;
+      document.getElementById("zoomed-image-el").src = src;
+      openModal("modal-image-zoom");
+    }
+
+    /* ==========================================================================
+       4. AUDIT LOGGING HELPER (AUTOMATICALLY RECORDS EVERY ADMIN ACTION)
+       ========================================================================== */
+    async function writeAuditLog(action, category, summary, targetId = "", targetName = "", details = {}) {
+      if (!adminState.user) return;
+      try {
+        const colRef = collection(db, "artifacts", APP_ID, "public", "data", "auditLogs");
+        await addDoc(colRef, {
+          action,
+          category,
+          summary,
+          targetId: String(targetId || ""),
+          targetName: String(targetName || ""),
+          details,
+          adminUid: adminState.user.uid,
+          adminEmail: adminState.user.email || "unknown@google.com",
+          adminName: adminState.user.displayName || "Admin",
+          createdAt: new Date().toISOString(),
+          createdAtMs: Date.now()
+        });
+      } catch (err) {
+        console.error("Audit log error:", err);
+      }
+    }
+
+    /* ==========================================================================
+       5. OPEN GOOGLE LOGIN (UNRESTRICTED - ANY GOOGLE ACCOUNT)
+       ========================================================================== */
+    async function handleGoogleLogin() {
+      const btn = document.getElementById("btn-google-login");
+      if (btn) btn.disabled = true;
+
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        if (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment") {
+          try {
+            await signInWithRedirect(auth, provider);
+          } catch (redirErr) {
+            showToast("เข้าสู่ระบบไม่สำเร็จ: " + redirErr.message, "error");
+          }
+        } else if (err.code !== "auth/popup-closed-by-user") {
+          showToast("เกิดข้อผิดพลาดในการเข้าสู่ระบบ: " + (err.message || err.code), "error");
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function confirmLogout() {
+      openConfirmModal(
+        "ออกจากระบบ XO CENTRAL ADMIN",
+        "คุณต้องการออกจากระบบผู้ดูแลระบบหรือไม่?",
+        async () => {
+          ListenerManager.clearAll();
+          await signOut(auth);
+          showToast("ออกจากระบบเรียบร้อยแล้ว", "info");
+        }
+      );
+    }
+
+    // Handle redirect result if fallback was used
+    getRedirectResult(auth).catch(() => {});
+
+    onAuthStateChanged(auth, async (user) => {
+      adminState.user = user;
+      const authScreen = document.getElementById("auth-screen");
+      const dashScreen = document.getElementById("dashboard-screen");
+
+      if (!user) {
+        ListenerManager.clearAll();
+        authScreen.classList.remove("hidden");
+        dashScreen.classList.add("hidden");
+        return;
+      }
+
+      // 1. Register / Update admin profile in artifacts/xo-connect-laos/public/data/adminRoles/{uid}
+      try {
+        const adminRoleRef = doc(db, "artifacts", APP_ID, "public", "data", "adminRoles", user.uid);
+        const nowIso = new Date().toISOString();
+        await setDoc(adminRoleRef, {
+          uid: user.uid,
+          email: user.email || "",
+          displayName: user.displayName || user.email || "Admin",
+          name: user.displayName || user.email || "Admin",
+          photoURL: user.photoURL || "",
+          role: "admin",
+          active: true,
+          lastActive: nowIso,
+          lastActiveMs: Date.now()
+        }, { merge: true });
+
+        await writeAuditLog(
+          "ADMIN_LOGIN",
+          "auth",
+          `แอดมิน ${user.email || user.displayName} เข้าสู่ระบบ XO CENTRAL ADMIN`,
+          user.uid,
+          user.email || ""
+        );
+      } catch (err) {
+        console.error("Failed to sync adminRoles:", err);
+      }
+
+      // 2. Update Header Profile UI
+      document.getElementById("admin-display-email").textContent = user.email || user.displayName || "Admin";
+      const avatarImg = document.getElementById("admin-avatar-img");
+      if (avatarImg && user.photoURL) {
+        avatarImg.src = user.photoURL;
+        avatarImg.style.display = "block";
+      }
+
+      // 3. Switch to Dashboard and Start Real-Time Listeners
+      authScreen.classList.add("hidden");
+      dashScreen.classList.remove("hidden");
+      startAllRealtimeStreams();
+      showToast(`ยินดีต้อนรับ ${user.displayName || user.email}`, "success");
+    });
+
+    /* ==========================================================================
+       6. REAL-TIME FIRESTORE LISTENERS (100% LIVE SYNC)
+       ========================================================================== */
+    function refreshAllRealtimeStreams() {
+      startAllRealtimeStreams();
+      showToast("ซิงค์ข้อมูล Real-time กับ Firestore ล่าสุดแล้ว", "success");
+    }
+
+    function startAllRealtimeStreams() {
+      ListenerManager.clearAll();
+      setConnectionBadge(true, "Real-time Connected");
+
+      // 1. centralControl/policy
+      const policyRef = doc(db, "artifacts", APP_ID, "public", "data", "centralControl", "policy");
+      ListenerManager.register(onSnapshot(policyRef, (snap) => {
+        setConnectionBadge(true, "Real-time Connected");
+        if (snap.exists()) {
+          const d = snap.data() || {};
+          adminState.policy = {
+            masterKillSwitch: Boolean(d.masterKillSwitch),
+            emergencyMaintenance: Boolean(d.emergencyMaintenance),
+            scheduledMaintenance: Boolean(d.scheduledMaintenance),
+            maintenanceMode: Boolean(d.emergencyMaintenance || d.scheduledMaintenance || d.maintenanceMode),
+            maintenanceStart: String(d.maintenanceStart || ""),
+            maintenanceEnd: String(d.maintenanceEnd || ""),
+            reopenTime: String(d.reopenTime || ""),
+            maintenanceNotice: String(d.maintenanceNotice || ""),
+            onlinePlayEnabled: d.onlinePlayEnabled !== false,
+            quickMatchEnabled: d.quickMatchEnabled !== false,
+            privateRoomsEnabled: d.privateRoomsEnabled !== false,
+            friendsSystemEnabled: d.friendsSystemEnabled !== false,
+            chatEnabled: d.chatEnabled !== false,
+            guestAiOfflineAllowed: d.guestAiOfflineAllowed !== false,
+            updatedAt: d.updatedAt || null,
+            updatedBy: String(d.updatedBy || "")
+          };
+        }
+        renderCentralPolicyUI();
+        updateDashboardKPIs();
+      }, (err) => {
+        console.error("Policy listener error:", err);
+        setConnectionBadge(false, "Sync Error");
+      }));
+
+      // 2. players
+      const playersCol = collection(db, "artifacts", APP_ID, "public", "data", "players");
+      ListenerManager.register(onSnapshot(playersCol, (snap) => {
+        const list = [];
+        snap.forEach(d => list.push({ uid: d.id, ...d.data() }));
+        list.sort((a, b) => (b.points || 0) - (a.points || 0));
+        adminState.players = list;
+        document.getElementById("badge-players-count").textContent = String(list.length);
+        renderPlayersList();
+        updateDashboardKPIs();
+      }, (err) => console.error("Players listener error:", err)));
+
+      // 3. accountControls
+      const accCol = collection(db, "artifacts", APP_ID, "public", "data", "accountControls");
+      ListenerManager.register(onSnapshot(accCol, (snap) => {
+        const map = {};
+        snap.forEach(d => {
+          map[d.id] = d.data() || {};
+        });
+        adminState.accountControls = map;
+        renderPlayersList();
+        updateDashboardKPIs();
+      }, (err) => console.error("AccountControls listener error:", err)));
+
+      // 4. rooms
+      const roomsCol = collection(db, "artifacts", APP_ID, "public", "data", "rooms");
+      ListenerManager.register(onSnapshot(roomsCol, (snap) => {
+        const list = [];
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (b.updatedAtMs || b.createdAtMs || 0) - (a.updatedAtMs || a.createdAtMs || 0));
+        adminState.rooms = list;
+        renderRoomsAndQueue();
+        updateDashboardKPIs();
+      }, (err) => console.error("Rooms listener error:", err)));
+
+      // 5. matchmaking
+      const queueCol = collection(db, "artifacts", APP_ID, "public", "data", "matchmaking");
+      ListenerManager.register(onSnapshot(queueCol, (snap) => {
+        const list = [];
+        snap.forEach(d => list.push({ uid: d.id, ...d.data() }));
+        list.sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
+        adminState.matchmaking = list;
+        renderRoomsAndQueue();
+        updateDashboardKPIs();
+      }, (err) => console.error("Matchmaking listener error:", err)));
+
+      // 6. announcements
+      const annCol = collection(db, "artifacts", APP_ID, "public", "data", "announcements");
+      ListenerManager.register(onSnapshot(annCol, (snap) => {
+        const list = [];
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => Number(b.priority || 0) - Number(a.priority || 0) || Number(b.createdAtMs || 0) - Number(a.createdAtMs || 0));
+        adminState.announcements = list;
+        document.getElementById("badge-ann-count").textContent = String(list.length);
+        renderAnnouncementsList();
+      }, (err) => console.error("Announcements listener error:", err)));
+
+      // 7. supportReports
+      const reportsCol = collection(db, "artifacts", APP_ID, "public", "data", "supportReports");
+      ListenerManager.register(onSnapshot(reportsCol, (snap) => {
+        const list = [];
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => Number(b.createdAtMs || 0) - Number(a.createdAtMs || 0));
+        adminState.supportReports = list;
+        renderSupportTickets();
+        updateDashboardKPIs();
+      }, (err) => console.error("SupportReports listener error:", err)));
+
+      // 8. systemLogs
+      const sysLogsCol = collection(db, "artifacts", APP_ID, "public", "data", "systemLogs");
+      ListenerManager.register(onSnapshot(sysLogsCol, (snap) => {
+        const list = [];
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => Number(b.createdAtMs || 0) - Number(a.createdAtMs || 0));
+        adminState.systemLogs = list.slice(0, 150);
+        renderSystemLogs();
+      }, (err) => console.error("SystemLogs listener error:", err)));
+
+      // 9. auditLogs
+      const auditCol = collection(db, "artifacts", APP_ID, "public", "data", "auditLogs");
+      ListenerManager.register(onSnapshot(auditCol, (snap) => {
+        const list = [];
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => Number(b.createdAtMs || 0) - Number(a.createdAtMs || 0));
+        adminState.auditLogs = list.slice(0, 200);
+        renderAuditLogs();
+      }, (err) => console.error("AuditLogs listener error:", err)));
+    }
+
+    function updateDashboardKPIs() {
+      const now = Date.now();
+      const onlinePlayers = adminState.players.filter(p => p.online && (now - (p.lastSeenMs || 0) < 90000)).length;
+      document.getElementById("kpi-online-players").textContent = String(onlinePlayers);
+      document.getElementById("kpi-total-players").textContent = `ทั้งหมด ${adminState.players.length} บัญชี`;
+
+      const activeRooms = adminState.rooms.filter(r => r.status === "playing" || r.status === "waiting").length;
+      document.getElementById("kpi-active-rooms").textContent = String(activeRooms);
+      document.getElementById("kpi-queue-count").textContent = `รอจับคู่ ${adminState.matchmaking.length} คน`;
+      document.getElementById("badge-rooms-count").textContent = String(activeRooms + adminState.matchmaking.length);
+
+      const openTickets = adminState.supportReports.filter(t => String(t.status || "open").toLowerCase() === "open").length;
+      document.getElementById("kpi-open-tickets").textContent = String(openTickets);
+      document.getElementById("kpi-total-tickets").textContent = `ทั้งหมด ${adminState.supportReports.length} รายการ`;
+      const ticketBadge = document.getElementById("badge-open-tickets");
+      if (ticketBadge) {
+        ticketBadge.textContent = String(openTickets);
+        ticketBadge.classList.toggle("hidden", openTickets === 0);
+      }
+
+      const restrictedCount = Object.values(adminState.accountControls).filter(c => {
+        const st = String(c.status || "active").toLowerCase();
+        return st === "restricted" || st === "suspended" || st === "banned" || c.restricted === true;
+      }).length;
+      document.getElementById("kpi-restricted-accounts").textContent = String(restrictedCount);
+
+      const pol = adminState.policy;
+      const polEl = document.getElementById("kpi-policy-state");
+      if (pol.masterKillSwitch) {
+        polEl.textContent = "KILL SWITCH ทำงานอยู่";
+        polEl.className = "text-[11px] font-extrabold text-rose-500 mt-0.5";
+      } else if (pol.emergencyMaintenance || pol.scheduledMaintenance) {
+        polEl.textContent = "กำลังปิดปรับปรุงระบบ";
+        polEl.className = "text-[11px] font-extrabold text-amber-500 mt-0.5";
+      } else {
+        polEl.textContent = "ระบบเปิดปกติ 100%";
+        polEl.className = "text-[11px] font-bold text-emerald-600 dark:text-emerald-400 mt-0.5";
+      }
+    }
+
+    /* ==========================================================================
+       7. NAVIGATION TAB SWITCHING
+       ========================================================================== */
+    function switchTab(tabName) {
+      adminState.activeTab = tabName;
+      const tabs = ["control", "players", "rooms", "announcements", "support", "audit"];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`nav-tab-${t}`);
+        const panel = document.getElementById(`panel-${t}`);
+        if (btn) {
+          btn.className = t === tabName
+            ? "nav-tab-btn px-4 py-2 rounded-full text-xs font-bold bg-brand-600 text-white shadow-sm whitespace-nowrap flex items-center gap-1.5"
+            : "nav-tab-btn px-4 py-2 rounded-full text-xs font-bold opacity-75 hover:opacity-100 whitespace-nowrap flex items-center gap-1.5";
+        }
+        if (panel) panel.classList.toggle("hidden", t !== tabName);
+      });
+    }
+
+    function switchSupportSubTab(sub) {
+      adminState.supportSubTab = sub;
+      document.getElementById("subtab-tickets").className = sub === "tickets"
+        ? "px-4 py-2 rounded-full text-xs font-bold bg-brand-600 text-white"
+        : "px-4 py-2 rounded-full text-xs font-bold surface-elevated";
+      document.getElementById("subtab-syslogs").className = sub === "syslogs"
+        ? "px-4 py-2 rounded-full text-xs font-bold bg-brand-600 text-white"
+        : "px-4 py-2 rounded-full text-xs font-bold surface-elevated";
+      document.getElementById("subpanel-tickets").classList.toggle("hidden", sub !== "tickets");
+      document.getElementById("subpanel-syslogs").classList.toggle("hidden", sub !== "syslogs");
+    }
+
+    /* ==========================================================================
+       8. MODULE 1: CENTRAL CONTROL POLICY (centralControl/policy)
+       ========================================================================== */
+    function setSwitchVisual(elId, isOn, activeColorClass = "bg-brand-600") {
+      const btn = document.getElementById(elId);
+      if (!btn) return;
+      btn.setAttribute("aria-checked", isOn ? "true" : "false");
+      btn.classList.remove("bg-brand-600", "bg-rose-600", "bg-amber-500", "bg-sky-600", "bg-slate-300", "dark:bg-slate-700");
+      if (isOn) {
+        btn.classList.add(activeColorClass);
+      } else {
+        btn.classList.add("bg-slate-300", "dark:bg-slate-700");
+      }
+    }
+
+    function renderCentralPolicyUI() {
+      const p = adminState.policy;
+      setSwitchVisual("sw-masterKillSwitch", p.masterKillSwitch, "bg-rose-600");
+      setSwitchVisual("sw-emergencyMaintenance", p.emergencyMaintenance, "bg-amber-500");
+      setSwitchVisual("sw-scheduledMaintenance", p.scheduledMaintenance, "bg-sky-600");
+
+      setSwitchVisual("sw-onlinePlayEnabled", p.onlinePlayEnabled, "bg-brand-600");
+      setSwitchVisual("sw-quickMatchEnabled", p.quickMatchEnabled, "bg-brand-600");
+      setSwitchVisual("sw-privateRoomsEnabled", p.privateRoomsEnabled, "bg-brand-600");
+      setSwitchVisual("sw-friendsSystemEnabled", p.friendsSystemEnabled, "bg-brand-600");
+      setSwitchVisual("sw-chatEnabled", p.chatEnabled, "bg-brand-600");
+      setSwitchVisual("sw-guestAiOfflineAllowed", p.guestAiOfflineAllowed, "bg-brand-600");
+
+      // Only populate text inputs if user isn't actively typing in them
+      const activeEl = document.activeElement;
+      const startInp = document.getElementById("inp-maintenanceStart");
+      const endInp = document.getElementById("inp-maintenanceEnd");
+      const reopenInp = document.getElementById("inp-reopenTime");
+      const noticeInp = document.getElementById("inp-maintenanceNotice");
+
+      if (startInp && activeEl !== startInp) startInp.value = p.maintenanceStart || "";
+      if (endInp && activeEl !== endInp) endInp.value = p.maintenanceEnd || "";
+      if (reopenInp && activeEl !== reopenInp) reopenInp.value = p.reopenTime || "";
+      if (noticeInp && activeEl !== noticeInp) noticeInp.value = p.maintenanceNotice || "";
+
+      const updatedEl = document.getElementById("policy-last-updated");
+      if (updatedEl) {
+        updatedEl.textContent = p.updatedAt
+          ? `อัปเดตล่าสุด: ${formatTime(p.updatedAt)} (${p.updatedBy || "Admin"})`
+          : "อัปเดตล่าสุด: --";
+      }
+    }
+
+    async function togglePolicyBool(fieldKey) {
+      if (!adminState.user) return;
+      const currentVal = Boolean(adminState.policy[fieldKey]);
+      const nextVal = !currentVal;
+
+      const executeUpdate = async () => {
+        const policyRef = doc(db, "artifacts", APP_ID, "public", "data", "centralControl", "policy");
+        const nextPolicy = {
+          ...adminState.policy,
+          [fieldKey]: nextVal,
+          updatedAt: new Date().toISOString(),
+          updatedAtMs: Date.now(),
+          updatedBy: adminState.user.email || adminState.user.displayName || "Admin"
+        };
+        nextPolicy.maintenanceMode = Boolean(nextPolicy.emergencyMaintenance || nextPolicy.scheduledMaintenance);
+        if (nextPolicy.maintenanceNotice) {
+          nextPolicy.maintenanceReason = nextPolicy.maintenanceNotice;
+          nextPolicy.maintenanceDetails = nextPolicy.maintenanceNotice;
+        }
+
+        try {
+          await setDoc(policyRef, nextPolicy, { merge: true });
+          await writeAuditLog(
+            "POLICY_SWITCH_TOGGLE",
+            "policy",
+            `เปลี่ยนสวิตช์ ${fieldKey} เป็น ${nextVal ? "เปิด (ON)" : "ปิด (OFF)"}`,
+            "centralControl/policy",
+            fieldKey,
+            { field: fieldKey, before: currentVal, after: nextVal }
+          );
+          showToast(`อัปเดต ${fieldKey} เป็น ${nextVal ? "ON" : "OFF"} สำเร็จ`, "success");
+        } catch (err) {
+          showToast("บันทึกนโยบายไม่สำเร็จ: " + err.message, "error");
+        }
+      };
+
+      // Confirm before activating Master Kill Switch
+      if (fieldKey === "masterKillSwitch" && nextVal === true) {
+        openConfirmModal(
+          "ยืนยันเปิด Master Kill Switch",
+          "การเปิด Master Kill Switch จะปิดการเข้าใช้งานแอปผู้เล่นทั้งหมดทันที คุณแน่ใจหรือไม่?",
+          executeUpdate
+        );
+      } else {
+        await executeUpdate();
+      }
+    }
+
+    async function saveMaintenanceDetails() {
+      if (!adminState.user) return;
+      const maintenanceStart = document.getElementById("inp-maintenanceStart").value.trim();
+      const maintenanceEnd = document.getElementById("inp-maintenanceEnd").value.trim();
+      const reopenTime = document.getElementById("inp-reopenTime").value.trim();
+      const maintenanceNotice = document.getElementById("inp-maintenanceNotice").value.trim();
+
+      const policyRef = doc(db, "artifacts", APP_ID, "public", "data", "centralControl", "policy");
+      const updates = {
+        ...adminState.policy,
+        maintenanceStart,
+        maintenanceEnd,
+        reopenTime,
+        maintenanceNotice,
+        maintenanceReason: maintenanceNotice,
+        maintenanceDetails: maintenanceNotice,
+        maintenanceMode: Boolean(adminState.policy.emergencyMaintenance || adminState.policy.scheduledMaintenance),
+        updatedAt: new Date().toISOString(),
+        updatedAtMs: Date.now(),
+        updatedBy: adminState.user.email || adminState.user.displayName || "Admin"
+      };
+
+      try {
+        await setDoc(policyRef, updates, { merge: true });
+        await writeAuditLog(
+          "MAINTENANCE_SCHEDULE_UPDATE",
+          "policy",
+          `อัปเดตเวลาปรับปรุงระบบและข้อความประกาศ`,
+          "centralControl/policy",
+          "Maintenance Notice",
+          { maintenanceStart, maintenanceEnd, reopenTime, maintenanceNotice }
+        );
+        showToast("บันทึกตารางเวลาและข้อความประกาศเรียบร้อยแล้ว", "success");
+      } catch (err) {
+        showToast("บันทึกไม่สำเร็จ: " + err.message, "error");
+      }
+    }
+
+    async function clearMaintenanceNotice() {
+      document.getElementById("inp-maintenanceStart").value = "";
+      document.getElementById("inp-maintenanceEnd").value = "";
+      document.getElementById("inp-reopenTime").value = "";
+      document.getElementById("inp-maintenanceNotice").value = "";
+      await saveMaintenanceDetails();
+    }
+
+    /* ==========================================================================
+       9. MODULE 2: PLAYERS, ACCOUNT CONTROLS & TRANSACTIONAL SCORE EDITOR
+       ========================================================================== */
+    function setPlayerFilter(filter) {
+      adminState.playerFilter = filter;
+      ["all", "online", "restricted"].forEach(f => {
+        const btn = document.getElementById(`pfilter-${f}`);
+        if (btn) {
+          btn.className = f === filter
+            ? "px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-600 text-white"
+            : "px-3.5 py-1.5 rounded-full text-xs font-bold surface-elevated";
+        }
+      });
+      renderPlayersList();
+    }
+
+    function renderPlayersList() {
+      const container = document.getElementById("players-list-container");
+      if (!container) return;
+
+      const term = (document.getElementById("player-search-input")?.value || "").trim().toLowerCase();
+      const now = Date.now();
+
+      let list = adminState.players.filter(p => {
+        const ctrl = adminState.accountControls[p.uid] || {};
+        const accStatus = String(ctrl.status || "active").toLowerCase();
+        const isRestricted = accStatus !== "active" || ctrl.restricted === true;
+        const isOnline = p.online && (now - (p.lastSeenMs || 0) < 90000);
+
+        if (adminState.playerFilter === "online" && !isOnline) return false;
+        if (adminState.playerFilter === "restricted" && !isRestricted) return false;
+
+        if (!term) return true;
+        const nameMatch = String(p.name || "").toLowerCase().includes(term);
+        const codeMatch = String(p.playerCode || "").toLowerCase().includes(term);
+        const uidMatch = String(p.uid || "").toLowerCase().includes(term);
+        const provMatch = String(p.province || "").toLowerCase().includes(term);
+        return nameMatch || codeMatch || uidMatch || provMatch;
+      });
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="text-center text-xs opacity-60 py-8">ไม่พบข้อมูลผู้เล่นที่ตรงกับเงื่อนไข</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(p => {
+        const isOnline = p.online && (now - (p.lastSeenMs || 0) < 90000);
+        const ctrl = adminState.accountControls[p.uid] || {};
+        const accStatus = String(ctrl.status || "active").toLowerCase();
+
+        const statusBadge =
+          accStatus === "banned" ? `<span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-500 text-[10px] font-extrabold">BANNED</span>` :
+          accStatus === "suspended" ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-500 text-[10px] font-extrabold">SUSPENDED</span>` :
+          accStatus === "restricted" ? `<span class="px-2.5 py-0.5 rounded-full bg-orange-500/15 text-orange-500 text-[10px] font-extrabold">RESTRICTED</span>` :
+          `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-extrabold">ACTIVE</span>`;
+
+        return `
+          <div class="surface-elevated rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="relative w-10 h-10 rounded-full bg-gradient-to-br from-brand-500 to-teal-700 text-white font-brand font-extrabold flex items-center justify-center flex-shrink-0">
+                ${escapeHTML(Array.from(String(p.name || "X"))[0] || "X")}
+                <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-white dark:border-slate-900 ${isOnline ? "bg-emerald-500" : "bg-slate-400"}"></span>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-sm font-extrabold truncate">${escapeHTML(p.name || "ไม่ระบุชื่อ")}</span>
+                  ${statusBadge}
+                  <span class="px-2 py-0.5 rounded-full bg-brand-500/15 text-brand-600 dark:text-brand-400 font-brand font-bold text-[10px]">
+                    ${escapeHTML(p.playerCode || p.uid.slice(0, 8))}
+                  </span>
+                </div>
+                <div class="text-[11px] opacity-70 truncate mt-0.5">
+                  แขวง: ${escapeHTML(p.province || "-")} • อายุ: ${p.age || "-"} • UID: <span class="font-mono">${escapeHTML(p.uid)}</span>
+                </div>
+                ${ctrl.reason && accStatus !== "active" ? `<div class="text-[11px] text-rose-500 font-semibold mt-0.5">เหตุผล: ${escapeHTML(ctrl.reason)}</div>` : ""}
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-4 flex-shrink-0 border-t sm:border-t-0 pt-2.5 sm:pt-0 border-slate-500/10">
+              <div class="text-left sm:text-right">
+                <div class="font-brand font-extrabold text-sm text-brand-600 dark:text-brand-400">${p.points || 0} คะแนน</div>
+                <div class="text-[11px] opacity-65 font-brand">W:${p.wins || 0} / L:${p.losses || 0} / D:${p.draws || 0}</div>
+              </div>
+              <button type="button" onclick="openPlayerControlModal('${escapeHTML(p.uid)}')" class="px-4 py-2 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm">
+                จัดการบัญชี &amp; คะแนน
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openPlayerControlModal(uid) {
+      const player = adminState.players.find(p => p.uid === uid);
+      if (!player) return;
+      const ctrl = adminState.accountControls[uid] || {};
+
+      document.getElementById("mp-uid").value = uid;
+      document.getElementById("mp-player-name").textContent = player.name || "ผู้เล่น";
+      document.getElementById("mp-player-meta").textContent = `Code: ${player.playerCode || "-"} • UID: ${uid}`;
+
+      const currentStatus = String(ctrl.status || "active").toLowerCase();
+      selectModalAccountStatus(["active", "restricted", "suspended", "banned"].includes(currentStatus) ? currentStatus : "active");
+
+      document.getElementById("mp-reason").value = ctrl.reason || "";
+      document.getElementById("mp-until").value = ctrl.until || "";
+
+      document.getElementById("mp-points").value = Number(player.points || 0);
+      document.getElementById("mp-dailyPoints").value = Number(player.dailyPoints || 0);
+      document.getElementById("mp-weeklyPoints").value = Number(player.weeklyPoints || 0);
+      document.getElementById("mp-wins").value = Number(player.wins || 0);
+      document.getElementById("mp-losses").value = Number(player.losses || 0);
+      document.getElementById("mp-draws").value = Number(player.draws || 0);
+
+      openModal("modal-player-control");
+    }
+
+    function selectModalAccountStatus(status) {
+      adminState.modalAccountStatus = status;
+      const styles = {
+        active: "border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
+        restricted: "border-orange-500 bg-orange-500/15 text-orange-500",
+        suspended: "border-amber-500 bg-amber-500/15 text-amber-500",
+        banned: "border-rose-500 bg-rose-500/15 text-rose-500"
+      };
+      ["active", "restricted", "suspended", "banned"].forEach(st => {
+        const btn = document.getElementById(`mp-st-${st}`);
+        if (!btn) return;
+        btn.className = st === status
+          ? `py-2.5 px-3 rounded-xl text-xs font-extrabold border-2 ${styles[st]}`
+          : "py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-transparent surface-elevated opacity-75";
+      });
+    }
+
+    async function saveAccountControl() {
+      const uid = document.getElementById("mp-uid").value;
+      if (!uid || !adminState.user) return;
+      const player = adminState.players.find(p => p.uid === uid) || { name: uid };
+
+      const status = adminState.modalAccountStatus;
+      const reason = document.getElementById("mp-reason").value.trim();
+      const until = document.getElementById("mp-until").value.trim();
+
+      if (status !== "active" && !reason) {
+        showToast("กรุณาระบุเหตุผล (reason) ก่อนจำกัดหรือแบนบัญชี", "error");
+        return;
+      }
+
+      const accRef = doc(db, "artifacts", APP_ID, "public", "data", "accountControls", uid);
+      try {
+        await setDoc(accRef, {
+          uid,
+          status,
+          restricted: status !== "active",
+          reason: status === "active" ? "" : reason,
+          details: status === "active" ? "" : reason,
+          until: status === "active" ? "" : until,
+          updatedAt: new Date().toISOString(),
+          updatedAtMs: Date.now(),
+          updatedBy: adminState.user.email || "Admin"
+        }, { merge: true });
+
+        await writeAuditLog(
+          "ACCOUNT_STATUS_CHANGE",
+          "players",
+          `เปลี่ยนสถานะบัญชี ${player.name || uid} เป็น ${status.toUpperCase()}`,
+          uid,
+          player.name || uid,
+          { status, reason, until }
+        );
+
+        showToast(`อัปเดตสถานะบัญชีเป็น ${status.toUpperCase()} เรียบร้อยแล้ว`, "success");
+      } catch (err) {
+        showToast("บันทึกสถานะบัญชีไม่สำเร็จ: " + err.message, "error");
+      }
+    }
+
+    async function savePlayerStatsTransaction() {
+      const uid = document.getElementById("mp-uid").value;
+      if (!uid || !adminState.user) return;
+
+      const points = parseInt(document.getElementById("mp-points").value, 10) || 0;
+      const dailyPoints = parseInt(document.getElementById("mp-dailyPoints").value, 10) || 0;
+      const weeklyPoints = parseInt(document.getElementById("mp-weeklyPoints").value, 10) || 0;
+      const wins = Math.max(0, parseInt(document.getElementById("mp-wins").value, 10) || 0);
+      const losses = Math.max(0, parseInt(document.getElementById("mp-losses").value, 10) || 0);
+      const draws = Math.max(0, parseInt(document.getElementById("mp-draws").value, 10) || 0);
+      const totalGames = wins + losses + draws;
+
+      const playerRef = doc(db, "artifacts", APP_ID, "public", "data", "players", uid);
+
+      try {
+        let beforeSnapshot = {};
+        let playerName = uid;
+
+        await runTransaction(db, async (tx) => {
+          const snap = await tx.get(playerRef);
+          if (!snap.exists()) {
+            throw new Error("ไม่พบข้อมูลผู้เล่นในระบบ");
+          }
+          const prev = snap.data();
+          playerName = prev.name || uid;
+          beforeSnapshot = {
+            points: prev.points || 0,
+            dailyPoints: prev.dailyPoints || 0,
+            weeklyPoints: prev.weeklyPoints || 0,
+            wins: prev.wins || 0,
+            losses: prev.losses || 0,
+            draws: prev.draws || 0
+          };
+
+          tx.update(playerRef, {
+            points,
+            dailyPoints,
+            weeklyPoints,
+            wins,
+            losses,
+            draws,
+            totalGames,
+            updatedAt: new Date().toISOString()
+          });
+        });
+
+        await writeAuditLog(
+          "PLAYER_STATS_EDIT",
+          "players",
+          `แก้ไขคะแนน/สถิติของ ${playerName} (Points: ${beforeSnapshot.points} → ${points})`,
+          uid,
+          playerName,
+          {
+            before: beforeSnapshot,
+            after: { points, dailyPoints, weeklyPoints, wins, losses, draws, totalGames }
+          }
+        );
+
+        closeModals();
+        showToast("บันทึกคะแนนและสถิติด้วย Transaction สำเร็จ", "success");
+      } catch (err) {
+        showToast("เกิดข้อผิดพลาด: " + err.message, "error");
+      }
+    }
+
+    /* ==========================================================================
+       10. MODULE 3: LIVE ROOMS & MATCHMAKING QUEUE
+       ========================================================================== */
+    function renderRoomsAndQueue() {
+      const roomsContainer = document.getElementById("rooms-list-container");
+      const queueContainer = document.getElementById("matchmaking-list-container");
+
+      if (roomsContainer) {
+        if (adminState.rooms.length === 0) {
+          roomsContainer.innerHTML = `<div class="col-span-full text-center text-xs opacity-60 py-8">ไม่มีห้องแข่งขันในระบบขณะนี้</div>`;
+        } else {
+          roomsContainer.innerHTML = adminState.rooms.map(r => {
+            const st = String(r.status || "waiting");
+            const badge =
+              st === "playing" ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-extrabold">PLAYING</span>` :
+              st === "waiting" ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-500 text-[10px] font-extrabold">WAITING</span>` :
+              `<span class="px-2.5 py-0.5 rounded-full bg-slate-500/20 text-[10px] font-extrabold">FINISHED</span>`;
+
+            const boardCells = (Array.isArray(r.board) ? r.board : Array(9).fill("")).map(cell => `
+              <div class="aspect-square rounded-md bg-white/70 dark:bg-slate-900/70 flex items-center justify-center font-brand font-extrabold text-xs ${cell === "X" ? "text-sky-500" : "text-orange-500"}">
+                ${escapeHTML(cell || "·")}
+              </div>
+            `).join("");
+
+            return `
+              <div class="surface-elevated rounded-2xl p-4 space-y-3 flex flex-col justify-between">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-brand font-extrabold text-sm text-brand-600 dark:text-brand-400">#${escapeHTML(r.roomId || r.id)}</span>
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-[10px] uppercase font-bold opacity-60">${escapeHTML(r.type || "room")}</span>
+                      ${badge}
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-2 items-center">
+                    <div class="col-span-2 space-y-1 text-xs">
+                      <div class="truncate"><strong class="text-sky-500">X:</strong> ${escapeHTML(r.playerX?.name || "-")}</div>
+                      <div class="truncate"><strong class="text-orange-500">O:</strong> ${escapeHTML(r.playerO?.name || "รอคู่แข่ง...")}</div>
+                      <div class="text-[10px] opacity-60">อัปเดต: ${formatTime(r.updatedAtMs || r.createdAtMs)}</div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1 w-20 ml-auto">
+                      ${boardCells}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2 pt-1">
+                  ${st !== "finished" ? `
+                    <button type="button" onclick="forceFinishRoom('${escapeHTML(r.id)}')" class="flex-1 py-2 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[11px] font-extrabold">
+                      Force Finish
+                    </button>
+                  ` : ""}
+                  <button type="button" onclick="deleteRoomDoc('${escapeHTML(r.id)}')" class="flex-1 py-2 rounded-full bg-rose-500/15 text-rose-500 text-[11px] font-extrabold">
+                    ลบห้องค้าง
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+      }
+
+      if (queueContainer) {
+        if (adminState.matchmaking.length === 0) {
+          queueContainer.innerHTML = `<div class="text-center text-xs opacity-60 py-8">ไม่มีผู้เล่นในคิวรอจับคู่</div>`;
+        } else {
+          queueContainer.innerHTML = adminState.matchmaking.map(q => `
+            <div class="surface-elevated rounded-2xl p-3 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold truncate">${escapeHTML(q.name || q.uid)}</div>
+                <div class="text-[10px] opacity-65 truncate">${escapeHTML(q.province || "-")} • ${formatTime(q.createdAtMs)}</div>
+              </div>
+              <button type="button" onclick="kickFromMatchmaking('${escapeHTML(q.uid)}', '${escapeHTML(q.name || q.uid)}')" class="px-3 py-1.5 rounded-full bg-rose-500/15 text-rose-500 text-[11px] font-bold flex-shrink-0">
+                นำออกจากคิว
+              </button>
+            </div>
+          `).join("");
+        }
+      }
+    }
+
+    async function forceFinishRoom(roomId) {
+      try {
+        const roomRef = doc(db, "artifacts", APP_ID, "public", "data", "rooms", roomId);
+        await updateDoc(roomRef, {
+          status: "finished",
+          winner: null,
+          isDraw: true,
+          updatedAtMs: Date.now()
+        });
+        await writeAuditLog("ROOM_FORCE_FINISH", "rooms", `สั่งจบการแข่งขันห้อง ${roomId} (Force Finish)`, roomId, roomId);
+        showToast(`สั่งจบห้อง ${roomId} เรียบร้อยแล้ว`, "success");
+      } catch (err) {
+        showToast("ไม่สามารถสั่งจบห้องได้: " + err.message, "error");
+      }
+    }
+
+    async function deleteRoomDoc(roomId) {
+      openConfirmModal(
+        "ยืนยันลบห้องแข่งขัน",
+        `คุณต้องการลบห้อง ${roomId} ออกจากระบบทันทีหรือไม่?`,
+        async () => {
+          try {
+            await deleteDoc(doc(db, "artifacts", APP_ID, "public", "data", "rooms", roomId));
+            await writeAuditLog("ROOM_DELETE", "rooms", `ลบห้องแข่งขันค้าง ${roomId}`, roomId, roomId);
+            showToast(`ลบห้อง ${roomId} เรียบร้อยแล้ว`, "success");
+          } catch (err) {
+            showToast("ลบห้องไม่สำเร็จ: " + err.message, "error");
+          }
+        }
+      );
+    }
+
+    async function cleanupStaleRooms() {
+      const cutoff = Date.now() - 30 * 60 * 1000;
+      const stale = adminState.rooms.filter(r => (r.updatedAtMs || r.createdAtMs || 0) < cutoff);
+      if (stale.length === 0) {
+        showToast("ไม่พบห้องค้างที่เกิน 30 นาที", "info");
+        return;
+      }
+      try {
+        for (const r of stale) {
+          await deleteDoc(doc(db, "artifacts", APP_ID, "public", "data", "rooms", r.id));
+        }
+        await writeAuditLog("ROOMS_CLEANUP_STALE", "rooms", `ล้างห้องค้างอัตโนมัติจำนวน ${stale.length} ห้อง`);
+        showToast(`ล้างห้องค้างสำเร็จ ${stale.length} ห้อง`, "success");
+      } catch (err) {
+        showToast("ล้างห้องค้างไม่สำเร็จ: " + err.message, "error");
+      }
+    }
+
+    async function kickFromMatchmaking(uid, name) {
+      try {
+        await deleteDoc(doc(db, "artifacts", APP_ID, "public", "data", "matchmaking", uid));
+        await writeAuditLog("QUEUE_REMOVE", "rooms", `นำผู้เล่น ${name} ออกจากคิวจับคู่`, uid, name);
+        showToast(`นำ ${name} ออกจากคิวแล้ว`, "success");
+      } catch (err) {
+        showToast("นำออกจากคิวไม่สำเร็จ: " + err.message, "error");
+      }
+    }
+
+    /* ==========================================================================
+       11. MODULE 4: ANNOUNCEMENTS (CRUD + LIVE TOGGLE)
+       ========================================================================== */
+    function toggleAnnActiveSwitch() {
+      const btn = document.getElementById("sw-ann-active");
+      const cur = btn.getAttribute("aria-checked") === "true";
+      setSwitchVisual("sw-ann-active", !cur, "bg-brand-600");
+    }
+
+    function resetAnnouncementForm() {
+      document.getElementById("ann-form-title").textContent = "สร้างประกาศข่าวสารใหม่";
+      document.getElementById("btn-ann-cancel-edit").classList.add("hidden");
+      document.getElementById("ann-edit-id").value = "";
+      document.getElementById("ann-title").value = "";
+      document.getElementById("ann-message").value = "";
+      document.getElementById("ann-severity").value = "info";
+      document.getElementById("ann-priority").value = "10";
+      document.getElementById("ann-reopenTime").value = "";
+      setSwitchVisual("sw-ann-active", true, "bg-brand-600");
+    }
+
+    function editAnnouncement(id) {
+      const item = adminState.announcements.find(a => a.id === id);
+      if (!item) return;
+
+      document.getElementById("ann-form-title").textContent = "แก้ไขประกาศข่าวสาร";
+      document.getElementById("btn-ann-cancel-edit").classList.remove("hidden");
+      document.getElementById("ann-edit-id").value = item.id;
+      document.getElementById("ann-title").value = item.title || "";
+      document.getElementById("ann-message").value = item.message || "";
+      document.getElementById("ann-severity").value = item.severity || "info";
+      document.getElementById("ann-priority").value = String(item.priority ?? 10);
+      document.getElementById("ann-reopenTime").value = item.reopenTime || "";
+      setSwitchVisual("sw-ann-active", item.active !== false, "bg-brand-600");
+    }
+
+    async function saveAnnouncement() {
+      if (!adminState.user) return;
+      const editId = document.getElementById("ann-edit-id").value;
+      const title = document.getElementById("ann-title").value.trim();
+      const message = document.getElementById("ann-message").value.trim();
+      const severity = document.getElementById("ann-severity").value;
+      const priority = parseInt(document.getElementById("ann-priority").value, 10) || 0;
+      const reopenTime = document.getElementById("ann-reopenTime").value.trim();
+      const active = document.getElementById("sw-ann-active").getAttribute("aria-checked") === "true";
+
+      if (!title) {
+        showToast("กรุณากรอกหัวข้อประกาศ", "error");
+        return;
+      }
+
+      const payload = {
+        title,
+        message,
+        severity,
+        priority,
+        reopenTime,
+        active,
+        updatedAtMs: Date.now(),
+        updatedBy: adminState.user.email || "Admin"
+      };
+
+      try {
+        if (editId) {
+          await updateDoc(doc(db, "artifacts", APP_ID, "public", "data", "announcements", editId), payload);
+          await writeAuditLog("ANNOUNCEMENT_UPDATE", "announcements", `แก้ไขประกาศ: ${title}`, editId, title, payload);
+          showToast("แก้ไขประกาศสำเร็จ", "success");
+        } else {
+          payload.createdAt = new Date().toISOString();
+          payload.createdAtMs = Date.now();
+          payload.createdBy = adminState.user.email || "Admin";
+          const added = await addDoc(collection(db, "artifacts", APP_ID, "public", "data", "announcements"), payload);
+          await writeAuditLog("ANNOUNCEMENT_CREATE", "announcements", `สร้างประกาศใหม่: ${title}`, added.id, title, payload);
+          showToast("เผยแพร่ประกาศใหม่สำเร็จ", "success");
+        }
+        resetAnnouncementForm();
+      } catch (err) {
+        showToast("บันทึกประกาศไม่สำเร็จ: " + err.message, "error");
+      }
+    }
+
+    async function toggleAnnouncementActive(id) {
+      const item = adminState.announcements.find(a => a.id === id);
+      if (!item) return;
+      const nextActive = item.active === false;
+      try {
+        await updateDoc(doc(db, "artifacts", APP_ID, "public", "data", "announcements", id), {
+          active: nextActive,
+          updatedAtMs: Date.now()
+        });
+        await writeAuditLog("ANNOUNCEMENT_TOGGLE", "announcements", `${nextActive ? "เปิด" : "ปิด"}การแสดงผลประกาศ: ${item.title}`, id, item.title);
+        showToast(`${nextActive ? "เปิด" : "ปิด"}การแสดงผลประกาศแล้ว`, "success");
+      } catch (err) {
+        showToast("อัปเดตสถานะไม่สำเร็จ: " + err.message, "error");
+      }
+    }
+
+    async function deleteAnnouncement(id) {
+      const item = adminState.announcements.find(a => a.id === id);
+      openConfirmModal(
+        "ยืนยันลบประกาศ",
+        `คุณต้องการลบประกาศ "${item?.title || id}" ใช่หรือไม่?`,
+        async () => {
+          try {
+            await deleteDoc(doc(db, "artifacts", APP_ID, "public", "data", "announcements", id));
+            await writeAuditLog("ANNOUNCEMENT_DELETE", "announcements", `ลบประกาศ: ${item?.title || id}`, id, item?.title || id);
+            showToast("ลบประกาศเรียบร้อยแล้ว", "success");
+          } catch (err) {
+            showToast("ลบประกาศไม่สำเร็จ: " + err.message, "error");
+          }
+        }
+      );
+    }
+
+    function renderAnnouncementsList() {
+      const container = document.getElementById("announcements-list-container");
+      if (!container) return;
+
+      if (adminState.announcements.length === 0) {
+        container.innerHTML = `<div class="text-center text-xs opacity-60 py-8">ยังไม่มีประกาศข่าวสาร</div>`;
+        return;
+      }
+
+      container.innerHTML = adminState.announcements.map(ann => {
+        const isActive = ann.active !== false;
+        const sevBadge =
+          ann.severity === "critical" ? `<span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-500 text-[10px] font-extrabold">CRITICAL</span>` :
+          ann.severity === "warning" ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-500 text-[10px] font-extrabold">WARNING</span>` :
+          `<span class="px-2.5 py-0.5 rounded-full bg-brand-500/15 text-brand-600 dark:text-brand-400 text-[10px] font-extrabold">INFO</span>`;
+
+        return `
+          <div class="surface-elevated rounded-2xl p-4 space-y-2 ${!isActive ? "opacity-60" : ""}">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2">
+                ${sevBadge}
+                <span class="text-[10px] font-brand opacity-65">Priority: ${ann.priority || 0}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="toggleAnnouncementActive('${escapeHTML(ann.id)}')" class="px-3 py-1 rounded-full text-[11px] font-bold ${isActive ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" : "bg-slate-500/20"}">
+                  ${isActive ? "กำลังแสดงผล" : "ปิดซ่อนอยู่"}
+                </button>
+                <button type="button" onclick="editAnnouncement('${escapeHTML(ann.id)}')" class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[11px] font-bold">
+                  แก้ไข
+                </button>
+                <button type="button" onclick="deleteAnnouncement('${escapeHTML(ann.id)}')" class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-500 text-[11px] font-bold">
+                  ลบ
+                </button>
+              </div>
+            </div>
+
+            <div class="text-sm font-extrabold">${escapeHTML(ann.title || "")}</div>
+            <p class="text-xs opacity-80 leading-relaxed">${escapeHTML(ann.message || "")}</p>
+            <div class="text-[10px] opacity-60 flex items-center justify-between pt-1">
+              <span>${ann.reopenTime ? `เวลาเปิดคืน: ${escapeHTML(ann.reopenTime)}` : ""}</span>
+              <span>อัปเดต: ${formatTime(ann.updatedAtMs || ann.createdAtMs)}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ==========================================================================
+       12. MODULE 5: SUPPORT REPORTS & SYSTEM LOGS
+       ========================================================================== */
+    function setTicketFilter(filter) {
+      adminState.ticketFilter = filter;
+      ["all", "open", "in_progress", "resolved"].forEach(f => {
+        const btn = document.getElementById(`tfilter-${f}`);
+        if (btn) {
+          btn.className = f === filter
+            ? "px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-600 text-white"
+            : "px-3.5 py-1.5 rounded-full text-xs font-bold surface-elevated";
+        }
+      });
+      renderSupportTickets();
+    }
+
+    function renderSupportTickets() {
+      const container = document.getElementById("tickets-list-container");
+      if (!container) return;
+
+      const filtered = adminState.supportReports.filter(tk => {
+        if (adminState.ticketFilter === "all") return true;
+        return String(tk.status || "open").toLowerCase() === adminState.ticketFilter;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="text-center text-xs opacity-60 py-8">ไม่มีรายการแจ้งปัญหาในหมวดหมู่นี้</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(tk => {
+        const st = String(tk.status || "open").toLowerCase();
+        const badge =
+          st === "resolved" ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-extrabold">RESOLVED</span>` :
+          st === "in_progress" ? `<span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-500 text-[10px] font-extrabold">IN PROGRESS</span>` :
+          `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-500 text-[10px] font-extrabold">OPEN</span>`;
+
+        const hasImg = Boolean(tk.screenshotDataUrl);
+        return `
+          <div class="surface-elevated rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                ${badge}
+                <span class="font-brand font-bold text-[11px] text-brand-600 dark:text-brand-400">ID: ${escapeHTML(tk.id)}</span>
+                <span class="text-[11px] opacity-65">• ${escapeHTML(tk.category || "general")}</span>
+                ${hasImg ? `<span class="px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-500 text-[10px] font-bold">มีภาพหน้าจอ</span>` : ""}
+              </div>
+              <div class="text-sm font-extrabold truncate">${escapeHTML(tk.subject || "แจ้งปัญหา")}</div>
+              <div class="text-xs opacity-75 line-clamp-2">${escapeHTML(tk.description || tk.message || "")}</div>
+              <div class="text-[10px] opacity-60">
+                ผู้แจ้ง: <strong>${escapeHTML(tk.reporterName || tk.playerName || "Guest")}</strong> (${escapeHTML(tk.reporterPlayerCode || tk.playerCode || "-")}) •
+                อุปกรณ์: ${escapeHTML(tk.deviceModel || "-")} (${escapeHTML(tk.androidVersion || "-")}) • ${formatTime(tk.createdAtMs || tk.createdAt)}
+              </div>
+            </div>
+
+            <button type="button" onclick="openTicketDetailModal('${escapeHTML(tk.id)}')" class="px-4 py-2.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex-shrink-0">
+              ตรวจสอบ &amp; ตอบกลับ
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openTicketDetailModal(ticketId) {
+      const tk = adminState.supportReports.find(t => t.id === ticketId);
+      if (!tk) return;
+
+      document.getElementById("mt-id").value = tk.id;
+      document.getElementById("mt-ticket-id").textContent = `Ticket ID: ${tk.id}`;
+      document.getElementById("mt-subject").textContent = tk.subject || "รายละเอียดการแจ้งปัญหา";
+      document.getElementById("mt-reporter").textContent = `${tk.reporterName || "Guest"} (${tk.reporterPlayerCode || "-"})`;
+      document.getElementById("mt-device").textContent = tk.deviceModel || tk.diagnostics?.deviceModel || "-";
+      document.getElementById("mt-os").textContent = tk.androidVersion || tk.diagnostics?.androidVersion || "-";
+      document.getElementById("mt-appver").textContent = tk.appVersion || tk.diagnostics?.appVersion || "-";
+      document.getElementById("mt-description").textContent = tk.description || tk.message || "-";
+
+      const imgSec = document.getElementById("mt-screenshot-section");
+      const imgEl = document.getElementById("mt-screenshot-img");
+      if (tk.screenshotDataUrl) {
+        imgEl.src = tk.screenshotDataUrl;
+        imgSec.classList.remove("hidden");
+      } else {
+        imgEl.src = "";
+        imgSec.classList.add("hidden");
+      }
+
+      const diagObj = {
+        diagnostics: tk.diagnostics || {},
+        errorLogs: Array.isArray(tk.errorLogs) ? tk.errorLogs : []
+      };
+      document.getElementById("mt-diag-json").textContent = JSON.stringify(diagObj, null, 2);
+
+      const st = String(tk.status || "open").toLowerCase();
+      document.getElementById("mt-status-select").value = ["open", "in_progress", "resolved"].includes(st) ? st : "open";
+      document.getElementById("mt-reply-input").value = "";
+
+      // Render existing replies
+      const repliesWrap = document.getElementById("mt-replies-history");
+      const replies = Array.isArray(tk.replies) ? tk.replies : [];
+      if (replies.length > 0) {
+        repliesWrap.innerHTML = replies.map(r => `
+          <div class="rounded-2xl bg-brand-500/10 border border-brand-500/25 p-3 text-xs space-y-1">
+            <div class="flex items-center justify-between font-bold text-brand-600 dark:text-brand-400 text-[11px]">
+              <span>${escapeHTML(r.senderName || "CENTRAL ADMIN")}</span>
+              <span class="opacity-70 font-brand">${formatTime(r.createdAtMs || r.createdAt)}</span>
+            </div>
+            <div class="leading-relaxed">${escapeHTML(r.message || r.text || "")}</div>
+          </div>
+        `).join("");
+      } else if (tk.adminReply) {
+        repliesWrap.innerHTML = `
+          <div class="rounded-2xl bg-brand-500/10 border border-brand-500/25 p-3 text-xs">
+            <div class="font-bold text-brand-600 dark:text-brand-400 text-[11px]">คำตอบล่าสุด:</div>
+            <div class="mt-1">${escapeHTML(tk.adminReply)}</div>
+          </div>
+        `;
+      } else {
+        repliesWrap.innerHTML = "";
+      }
+
+      openModal("modal-ticket-detail");
+    }
+
+    async function submitTicketReplyTransaction() {
+      const ticketId = document.getElementById("mt-id").value;
+      if (!ticketId || !adminState.user) return;
+
+      const replyText = document.getElementById("mt-reply-input").value.trim();
+      const selectedStatus = document.getElementById("mt-status-select").value;
+      const ticketRef = doc(db, "artifacts", APP_ID, "public", "data", "supportReports", ticketId);
+
+      try {
+        let ticketSubject = ticketId;
+        await runTransaction(db, async (tx) => {
+          const snap = await tx.get(ticketRef);
+          if (!snap.exists()) {
+            throw new Error("ไม่พบ Ticket นี้ในระบบ");
+          }
+          const data = snap.data();
+          ticketSubject = data.subject || ticketId;
+          const nextReplies = Array.isArray(data.replies) ? [...data.replies] : [];
+          const nowIso = new Date().toISOString();
+          const nowMs = Date.now();
+
+          if (replyText) {
+            nextReplies.push({
+              senderName: adminState.user.displayName || "CENTRAL ADMIN",
+              senderEmail: adminState.user.email || "",
+              senderUid: adminState.user.uid,
+              message: replyText,
+              text: replyText,
+              createdAt: nowIso,
+              createdAtMs: nowMs
+            });
+          }
+
+          const finalStatus = replyText && selectedStatus === "open" ? "in_progress" : selectedStatus;
+          const statusLabelMap = { open: "Open", in_progress: "In Progress", resolved: "Resolved" };
+
+          const updates = {
+            status: finalStatus,
+            statusLabel: statusLabelMap[finalStatus] || "Open",
+            replies: nextReplies,
+            updatedAtMs: nowMs
+          };
+          if (replyText) {
+            updates.adminReply = replyText;
+          }
+
+          tx.update(ticketRef, updates);
+        });
+
+        await writeAuditLog(
+          "SUPPORT_TICKET_UPDATE",
+          "support",
+          `ตอบกลับ/อัปเดต Ticket (${ticketSubject}) → สถานะ: ${selectedStatus}`,
+          ticketId,
+          ticketSubject,
+          { status: selectedStatus, replyText }
+        );
+
+        closeModals();
+        showToast("ส่งคำตอบกลับและอัปเดต Ticket สำเร็จ", "success");
+      } catch (err) {
+        showToast("อัปเดต Ticket ไม่สำเร็จ: " + err.message, "error");
+      }
+    }
+
+    function renderSystemLogs() {
+      const container = document.getElementById("syslogs-list-container");
+      if (!container) return;
+
+      if (adminState.systemLogs.length === 0) {
+        container.innerHTML = `<div class="text-center text-xs opacity-60 py-8">ยังไม่มีบันทึก systemLogs</div>`;
+        return;
+      }
+
+      container.innerHTML = adminState.systemLogs.map(log => `
+        <div class="surface-elevated rounded-2xl p-3.5 text-xs space-y-1">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-500 font-brand font-extrabold text-[10px]">
+              ${escapeHTML(log.eventType || "LOG")}
+            </span>
+            <span class="font-brand text-[10px] opacity-65">${formatTime(log.createdAtMs || log.createdAt)}</span>
+          </div>
+          <div class="font-bold">
+            ผู้เล่น: ${escapeHTML(log.actorName || "Guest")} (${escapeHTML(log.playerCode || "-")}) •
+            <span class="font-brand font-normal opacity-80">${escapeHTML(log.deviceModel || "-")} (${escapeHTML(log.androidVersion || "-")}) • App ${escapeHTML(log.appVersion || "-")}</span>
+          </div>
+          <pre class="text-[11px] font-mono opacity-75 bg-black/5 dark:bg-white/5 rounded-xl p-2 overflow-x-auto">${escapeHTML(JSON.stringify(log.details || {}, null, 2))}</pre>
+        </div>
+      `).join("");
+    }
+
+    /* ==========================================================================
+       13. MODULE 6: AUDIT LOGS RENDERER
+       ========================================================================== */
+    function renderAuditLogs() {
+      const container = document.getElementById("audit-logs-container");
+      if (!container) return;
+
+      const term = (document.getElementById("audit-search-input")?.value || "").trim().toLowerCase();
+      const filtered = adminState.auditLogs.filter(item => {
+        if (!term) return true;
+        return (
+          String(item.adminEmail || "").toLowerCase().includes(term) ||
+          String(item.summary || "").toLowerCase().includes(term) ||
+          String(item.action || "").toLowerCase().includes(term)
+        );
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="text-center text-xs opacity-60 py-8">ยังไม่มีประวัติการทำงานที่ตรงกับการค้นหา</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(log => `
+        <div class="surface-elevated rounded-2xl p-3.5 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="space-y-0.5 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full bg-brand-500/15 text-brand-600 dark:text-brand-400 font-brand font-extrabold text-[10px]">
+                ${escapeHTML(log.action || "ACTION")}
+              </span>
+              <span class="font-bold text-sm">${escapeHTML(log.summary || "")}</span>
+            </div>
+            <div class="text-[11px] opacity-70">
+              โดย: <span class="font-brand font-semibold">${escapeHTML(log.adminEmail || "Admin")}</span>
+              ${log.targetId ? ` • เป้าหมาย: <span class="font-mono">${escapeHTML(log.targetId)}</span>` : ""}
+            </div>
+          </div>
+          <div class="font-brand text-[11px] opacity-65 flex-shrink-0">
+            ${formatTime(log.createdAtMs || log.createdAt)}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* ==========================================================================
+       14. GLOBAL EXPORTS & BOOTSTRAP
+       ========================================================================== */
+    window.handleGoogleLogin = handleGoogleLogin;
+    window.confirmLogout = confirmLogout;
+    window.refreshAllRealtimeStreams = refreshAllRealtimeStreams;
+    window.toggleDarkMode = toggleDarkMode;
+    window.switchTab = switchTab;
+    window.switchSupportSubTab = switchSupportSubTab;
+    window.togglePolicyBool = togglePolicyBool;
+    window.saveMaintenanceDetails = saveMaintenanceDetails;
+    window.clearMaintenanceNotice = clearMaintenanceNotice;
+    window.setPlayerFilter = setPlayerFilter;
+    window.renderPlayersList = renderPlayersList;
+    window.openPlayerControlModal = openPlayerControlModal;
+    window.selectModalAccountStatus = selectModalAccountStatus;
+    window.saveAccountControl = saveAccountControl;
+    window.savePlayerStatsTransaction = savePlayerStatsTransaction;
+    window.forceFinishRoom = forceFinishRoom;
+    window.deleteRoomDoc = deleteRoomDoc;
+    window.cleanupStaleRooms = cleanupStaleRooms;
+    window.kickFromMatchmaking = kickFromMatchmaking;
+    window.toggleAnnActiveSwitch = toggleAnnActiveSwitch;
+    window.resetAnnouncementForm = resetAnnouncementForm;
+    window.editAnnouncement = editAnnouncement;
+    window.saveAnnouncement = saveAnnouncement;
+    window.toggleAnnouncementActive = toggleAnnouncementActive;
+    window.deleteAnnouncement = deleteAnnouncement;
+    window.setTicketFilter = setTicketFilter;
+    window.openTicketDetailModal = openTicketDetailModal;
+    window.submitTicketReplyTransaction = submitTicketReplyTransaction;
+    window.renderAuditLogs = renderAuditLogs;
+    window.closeModals = closeModals;
+    window.openImageZoom = openImageZoom;
+
+    initTheme();
+  </script>
+</body>
+</html>
